@@ -3,7 +3,7 @@
   const hero = document.querySelector("#intro");
   const video = hero?.querySelector(".hero-loop");
   if (!video) return;
-  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const motion = window.whatifMotion;
   const root = document.documentElement;
   let visible = hero.getBoundingClientRect().bottom > 0 && hero.getBoundingClientRect().top < innerHeight;
   let requested = false;

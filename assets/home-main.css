@@ -78,9 +78,7 @@
   }
   .water-lens::before { position: absolute; content: ""; inset: 0; border-radius: 50%; box-shadow: 0 2px 11px #0006; }
   .water-lens::after { position: absolute; content: ""; top: 50%; left: 50%; width: 3px; height: 3px; transform: translate(-50%, -50%); border-radius: 50%; background: #eee9df; box-shadow: 0 0 0 1px #141417a8; }
-  @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
-    body.water-lens-active, body.water-lens-active * { cursor: none !important; }
-  }
+  body.water-lens-active, body.water-lens-active * { cursor: none !important; }
 
   /* ================= NAV ================= */
   .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 20px; padding: 24px var(--pad); transition: background .4s, padding .4s, backdrop-filter .4s; }
@@ -89,6 +87,8 @@
   .nav > .pill { grid-column: 3; grid-row: 1; justify-self: end; white-space: nowrap; }
   .nav.scrolled { padding-top: 14px; padding-bottom: 14px; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
   .brand-tools { display: flex; align-items: center; gap: 18px; }
+  .motion-toggle { font: inherit; font-size: 13px; color: inherit; background: transparent; border: 1px solid currentColor; border-radius: 999px; padding: 7px 10px; cursor: pointer; white-space: nowrap; }
+  .motion-toggle[hidden] { display: none; }
   .logo { font-family: var(--serif); font-size: 28px; font-style: italic; font-weight: 400; letter-spacing: -.01em; }
   .nav ul { display: flex; align-items: center; gap: clamp(20px, 2.45vw, 46px); list-style: none; margin: 0; padding: 0; }
   .nav ul a, .ulink { position: relative; }
@@ -144,7 +144,9 @@
   .hero-loop { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
   .hero h1 { text-shadow: 0 3px 28px #0007; }
   .hero-scroll { color: var(--ink); text-shadow: 0 1px 8px #000b; }
-  @media (prefers-reduced-motion: reduce) { .hero-loop { display: none !important; } }
+  @media (prefers-reduced-motion: reduce) {
+    :where(html:not(.motion-full)) .hero-loop { display: none !important; }
+  }
 
   /* ================= STORY ================= */
   .opening { --opening-background: #121214; position: relative; background: var(--opening-background); }
@@ -200,14 +202,12 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .opening-motion #intro { position: relative; top: auto; pointer-events: auto; }
-    .opening-motion #intro .hero-backdrop, .opening-motion #intro .hero-scroll,
-    .opening-motion .hero-what, .opening-motion .hero-if,
-    .opening-motion :is(.story-lead, #about-title, .story-close, .story-photo) { opacity: 1; transform: none; }
-    .opening-motion #intro .hero-backdrop::after { opacity: 0; }
-    .opening-motion .story { display: grid; min-height: 100svh; padding-block: clamp(90px, 9vw, 170px); }
-    .opening-motion .story-inner { position: static; min-height: 0; padding-block: 0; }
-    .hero-scroll span { animation: none; }
+    :where(html:not(.motion-full)) .opening-motion #intro { position: relative; top: auto; pointer-events: auto; }
+    :where(html:not(.motion-full)) .opening-motion #intro .hero-backdrop, :where(html:not(.motion-full)) .opening-motion #intro .hero-scroll, :where(html:not(.motion-full)) .opening-motion .hero-what, :where(html:not(.motion-full)) .opening-motion .hero-if, :where(html:not(.motion-full)) .opening-motion :is(.story-lead, #about-title, .story-close, .story-photo) { opacity: 1; transform: none; }
+    :where(html:not(.motion-full)) .opening-motion #intro .hero-backdrop::after { opacity: 0; }
+    :where(html:not(.motion-full)) .opening-motion .story { display: grid; min-height: 100svh; padding-block: clamp(90px, 9vw, 170px); }
+    :where(html:not(.motion-full)) .opening-motion .story-inner { position: static; min-height: 0; padding-block: 0; }
+    :where(html:not(.motion-full)) .hero-scroll span { animation: none; }
   }
 
   /* The chapter is one scene, not a portrait panel beside the copy. */
@@ -238,7 +238,7 @@
     .opening-motion .story--workspace .story-inner { position: sticky; min-height: 100svh; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .opening-motion .story--workspace .story-inner { position: relative; min-height: min(72svh, 560px); }
+    :where(html:not(.motion-full)) .opening-motion .story--workspace .story-inner { position: relative; min-height: min(72svh, 560px); }
   }
 
   .story-marker { position: relative; isolation: isolate; white-space: nowrap; }
@@ -251,7 +251,7 @@
   }
   .opening-motion .story-marker::after { transform: scaleX(var(--story-marker, 0)) rotate(-1.7deg); }
   @media (prefers-reduced-motion: reduce) {
-    .opening-motion .story-marker::after { transform: rotate(-1.7deg); }
+    :where(html:not(.motion-full)) .opening-motion .story-marker::after { transform: rotate(-1.7deg); }
   }
 
 
@@ -325,6 +325,6 @@
     .nav ul :is(a, .nav-unavailable) { font-size: 15px; padding: 9px 0; }
   }
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0ms !important; }
-    .split .c, .reveal { transform: none !important; opacity: 1 !important; }
+    :where(html:not(.motion-full)) *, :where(html:not(.motion-full)) *::before, :where(html:not(.motion-full)) *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0ms !important; }
+    :where(html:not(.motion-full)) .split .c, :where(html:not(.motion-full)) .reveal { transform: none !important; opacity: 1 !important; }
   }

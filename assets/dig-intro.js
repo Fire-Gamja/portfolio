@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   const root=document.documentElement;
-  const motion=matchMedia("(prefers-reduced-motion: reduce)");
+  const motion=window.whatifMotion;
   const key="gamjawork-intro-seen";
   let seen=false;
   try{seen=sessionStorage.getItem(key)==="1";}catch{}

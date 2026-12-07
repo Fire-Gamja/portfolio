@@ -4,12 +4,12 @@
   const showcase = scene?.querySelector('[data-work-showcase]');
   if (!showcase) return;
   const exhibit = scene.nextElementSibling?.matches('.work-exhibit') ? scene.nextElementSibling : null;
-  const motion = matchMedia('(min-width: 761px) and (min-height: 400px) and (prefers-reduced-motion: no-preference)');
+  const motion = matchMedia('(min-width: 761px) and (min-height: 400px)');
   const smooth = (x, a, b) => { const t = Math.min(1, Math.max(0, (x-a)/(b-a))); return t*t*(3-2*t); };
   let frame = 0, coverShift = 0;
   function render() {
     frame = 0;
-    const active = motion.matches;
+    const active = motion.matches && !window.whatifMotion.matches;
     scene.classList.toggle('is-scroll-demo', active);
     const box = scene.getBoundingClientRect();
     // The extra sticky runway is for the cover, not for slowing down the monitor sequence.
@@ -34,5 +34,6 @@
   addEventListener('scroll', queue, {passive:true});
   addEventListener('resize', queue);
   motion.addEventListener('change', queue);
+  window.whatifMotion.addEventListener('change', queue);
   render();
 })();

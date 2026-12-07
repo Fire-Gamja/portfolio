@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   const root = document.documentElement;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = window.whatifMotion;
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -45,10 +45,10 @@
   } else targets.forEach((el) => el.classList.add('in'));
 
   // ---------- 자석 버튼 ----------
-  if (finePointer && !reduce) {
+  if (finePointer) {
     document.querySelectorAll('[data-magnetic]').forEach((el) => {
       el.style.transition = 'transform .6s cubic-bezier(.19,1,.22,1), background .4s, color .4s, border-color .4s';
-      el.addEventListener('mousemove', (e) => { const r = el.getBoundingClientRect(); el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .3}px, ${(e.clientY - r.top - r.height / 2) * .3}px)`; });
+      el.addEventListener('mousemove', (e) => { if (reduce.matches) return; const r = el.getBoundingClientRect(); el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .3}px, ${(e.clientY - r.top - r.height / 2) * .3}px)`; });
       el.addEventListener('mouseleave', () => { el.style.transform = ''; });
     });
   }
@@ -56,7 +56,7 @@
   // ---------- 하나의 애니메이션 루프 ----------
   const nav = $('#nav'), hero = $('.hero');
   const opening = $('.opening');
-  const openingMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const openingMotion = window.whatifMotion;
   const smoothPart = (a, b, p) => {
     const x = clamp((p - a) / (b - a));
     return x * x * (3 - 2 * x);
@@ -132,7 +132,7 @@
       t.id === 'about' && !openingMotion.matches
         ? opening.getBoundingClientRect().top + scrollY + heroHeight * (roomyStory.matches ? 1.92 : 1.18)
         : t.getBoundingClientRect().top + scrollY;
-    scrollTo({ top, behavior: direct || reduce ? 'instant' : 'smooth' });
+    scrollTo({ top, behavior: direct || reduce.matches ? 'instant' : 'smooth' });
     if (direct) {
       t.focus({ preventScroll: true });
     }

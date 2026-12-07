@@ -3,7 +3,7 @@
   const scene = document.querySelector('.work-exhibit');
   if (!scene) return;
   const rows = Array.from(scene.querySelectorAll('[data-exhibit-row]'));
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduce = window.whatifMotion;
   let frame = 0;
   function render() {
     frame = 0;
