@@ -1,0 +1,43 @@
+/* Chapter 03. Original thin-bezel chassis, informed by Dell's P-series. */
+.work-feature { position:relative; background:#121214; color:#eee9df; }
+.work-showcase { --launch:0; --on:1; --right:1; --wide:0; --shell:1; --pulse:0; min-height:100svh; display:grid; grid-template-rows:auto minmax(0,1fr) auto; align-items:center; gap:1.5vh; padding:clamp(90px,12svh,142px) 0 3svh; overflow:hidden; background:radial-gradient(ellipse at 51% 76%,#252220,#121214 66%); }
+.work-feature.is-scroll-demo { min-height:260svh; }
+/* Extend the sticky scene underneath the incoming exhibit without adding scroll distance. */
+.work-feature.is-scroll-demo:has(+ .work-exhibit) { min-height:360svh; }
+.work-feature.is-scroll-demo + .work-exhibit { position:relative; z-index:3; margin-top:-100svh; transform:translateY(var(--work-cover-shift,0px)); box-shadow:0 -20px 42px -34px #000d; }
+.work-feature.is-scroll-demo:has(+ .work-exhibit) .work-showcase { z-index:1; }
+.is-scroll-demo .work-showcase { height:100svh; position:sticky; top:0; }
+.work-showcase-intro { align-self:start; text-align:center; padding-inline:var(--pad); }
+.work-rig { position:relative; isolation:isolate; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.63fr); align-items:end; gap:clamp(5px,1.1vw,22px); width:min(87%, max(180px, calc(166svh - 27rem)), 1400px); margin:0 auto; padding-bottom:6%; transform:translateY(calc(3vh * var(--wide))) scale(calc(1 + .16 * var(--wide))); transform-origin:50% 68%; }
+/* Chassis includes the bezel; the aperture matches the capture, so the image reaches all edges without cropping. */
+.work-monitor { position:relative; min-width:0; aspect-ratio:1 / .5811875; }
+.work-monitor--three { aspect-ratio:1 / 1.7326667; }
+.work-stand { position:absolute; z-index:-1; top:97%; left:45%; width:10%; height:32%; opacity:var(--shell); background:linear-gradient(90deg,#302e2d,#55504c 15%,#34312f 79%,#232222); clip-path:polygon(12% 0,88% 0,100% 100%,0 100%); }
+.work-stand::after { content:''; position:absolute; inset:0; background:linear-gradient(#0007,transparent 50%); }
+.work-monitor::after { content:''; position:absolute; z-index:-1; opacity:var(--shell); left:24%; top:127%; width:52%; height:5%; border-radius:4px 4px 2px 2px; background:linear-gradient(170deg,#66625c,#2b2928 40%,#403c39 58%,#171617); box-shadow:0 5px 8px #0009; }
+.work-monitor--three .work-stand { height:16%; left:43%; width:14%; }
+.work-monitor--three::after { top:112%; height:2.8%; left:15%; width:70%; }
+.work-panel { position:absolute; inset:0; padding:1.05% 1.05% 2%; border-radius:3px; isolation:isolate; }
+.work-panel::before { position:absolute; content:''; z-index:-1; inset:0; opacity:var(--shell); border-radius:inherit; background:linear-gradient(160deg,#47464a 0%,#29292c 12%,#18181a 58%,#39393d 92%,#171719); border:1px solid #5c5b5c81; box-shadow:0 14px 36px -9px #000c,inset 0 0 0 1px #171718; }
+.work-panel::after { position:absolute; content:''; right:4%; bottom:.6%; width:2px; height:2px; background:#a8aaa9; opacity:var(--shell); border-radius:50%; }
+.work-monitor--three .work-panel { padding:1.3% 2% 1.3% 2%; }
+.work-display { position:relative; width:100%; height:100%; container-type:inline-size; overflow:hidden; isolation:isolate; background:radial-gradient(ellipse at 40% 0%,#242429,#07080a 78%); border-radius:1px; }
+@media (max-width:760px) {
+  .work-showcase { padding:94px 0 34px; min-height:auto; gap:30px; }
+  .work-rig { width:min(92%,620px); padding-bottom:9%; }
+  .work-showcase-intro h2 { text-wrap:balance; }
+}
+@media (max-height:520px) and (min-width:761px) {
+  .work-showcase { padding-top:68px; }
+  .work-rig { width:min(61%,550px); }
+  .work-showcase-intro h2 { font-size:16px; }
+}
+
+.work-showcase-intro h2 { color:#c0bab0; font:500 clamp(14px,1.15vw,22px)/1.92 var(--sans); letter-spacing:-.02em; margin:0; word-break:keep-all; }
+.work-showcase-intro .work-feature-link { display:inline-block; color:#eee9df; margin-top:12px; font-size:13px; }
+.work-showcase-intro .work-feature-link span { color:#c8a86b; margin-left:.2em; }
+.work-display .work-capture { display:block; position:absolute; inset:0; width:100%; height:100%; object-fit:fill; opacity:var(--on); transform:translateY(calc((1 - var(--on)) * 7%)); }
+.work-monitor--three .work-display .work-capture { opacity:var(--right); transform:translateY(calc((1 - var(--right)) * 7%)); }
+.work-display .work-capture--launch { opacity:var(--launch); transform:none; }
+@media (max-width:520px) { .work-showcase-intro h2 br { display:none; } }
+.work-capture-caption { position:relative; z-index:1; margin:0; padding-inline:var(--pad); color:#c0bab0; text-align:center; font:400 clamp(11px,.78vw,14px)/1.5 var(--sans); }
