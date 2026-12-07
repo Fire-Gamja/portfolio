@@ -57,6 +57,8 @@
   const nav = $('#nav'), hero = $('.hero');
   const opening = $('.opening');
   const openingMotion = window.whatifMotion;
+  const flowLayout = window.whatifFlowLayout;
+  const usePinnedOpening = () => !openingMotion.matches && !flowLayout.matches;
   const smoothPart = (a, b, p) => {
     const x = clamp((p - a) / (b - a));
     return x * x * (3 - 2 * x);
@@ -78,20 +80,21 @@
     heroHeight = Math.max(1, hero.offsetHeight);
   }
   const enableOpeningMotion = () => {
-    opening.classList.toggle('opening-motion', !openingMotion.matches);
-    if (openingMotion.matches) {
+    opening.classList.toggle('opening-motion', usePinnedOpening());
+    if (!usePinnedOpening()) {
       for (const name of ['opening-dim','opening-backdrop','opening-what','opening-if','opening-cue','if-x','if-y','story-lead','story-question','story-close','story-photo','story-marker']) opening.style.removeProperty('--' + name);
     }
     measureOpening();
   };
   enableOpeningMotion();
   openingMotion.addEventListener('change', enableOpeningMotion);
+  flowLayout.addEventListener('change', enableOpeningMotion);
   roomyStory.addEventListener('change', measureOpening);
   addEventListener('resize', measureOpening);
   document.fonts?.ready.then(measureOpening);
   if ('ResizeObserver' in window) new ResizeObserver(measureOpening).observe(heroTitle);
   const updateOpening = () => {
-    if (openingMotion.matches) return;
+    if (!usePinnedOpening()) return;
     const p = clamp(-opening.getBoundingClientRect().top / heroHeight, 0, 2);
     if (p === lastOpening) return;
     lastOpening = p;
@@ -115,13 +118,28 @@
   };
   addEventListener('scroll', updateOpening, { passive: true });
   updateOpening();
-  const loop = () => {
-    updateOpening();
+  let chromeFrame = 0;
+  const paintChrome = () => {
     root.style.setProperty('--grain-top', Math.max(0, hero.getBoundingClientRect().bottom) + 'px');
     nav.classList.toggle('scrolled', scrollY > 40);
-    requestAnimationFrame(loop);
   };
-  requestAnimationFrame(loop);
+  const loop = () => {
+    chromeFrame = 0;
+    updateOpening();
+    paintChrome();
+    if (!flowLayout.matches) chromeFrame = requestAnimationFrame(loop);
+  };
+  const queueChrome = () => {
+    if (flowLayout.matches && !chromeFrame) chromeFrame = requestAnimationFrame(loop);
+  };
+  const chooseDriver = () => {
+    cancelAnimationFrame(chromeFrame);
+    chromeFrame = requestAnimationFrame(loop);
+  };
+  flowLayout.addEventListener('change', chooseDriver);
+  addEventListener('scroll', queueChrome, {passive:true});
+  addEventListener('resize', queueChrome, {passive:true});
+  chooseDriver();
 
   // ---------- 부드러운 내부 이동 ----------
   $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
@@ -129,9 +147,9 @@
     e.preventDefault();
     const direct = t.id === 'contact';
     const top = t.id === 'intro' ? opening.getBoundingClientRect().top + scrollY :
-      t.id === 'about' && !openingMotion.matches
+      t.id === 'about' && usePinnedOpening()
         ? opening.getBoundingClientRect().top + scrollY + heroHeight * (roomyStory.matches ? 1.92 : 1.18)
-        : t.getBoundingClientRect().top + scrollY;
+        : t.getBoundingClientRect().top + scrollY - (t.id === 'about' && flowLayout.matches ? nav.offsetHeight : 0);
     scrollTo({ top, behavior: direct || reduce.matches ? 'instant' : 'smooth' });
     if (direct) {
       t.focus({ preventScroll: true });

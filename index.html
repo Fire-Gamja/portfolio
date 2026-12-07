@@ -2,12 +2,12 @@
 <html lang="ko" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="gamjawork. 직접 만든 작업과 그 과정에서 바꿔온 것들을 모은 개인 아카이브.">
 <meta property="og:title" content="gamjawork">
 <meta property="og:description" content="만든 것들, 그리고 만들어가는 것들.">
 <title>gamjawork</title>
-<script src="assets/motion-mode.js?v=desktop-motion2"></script>
+<script src="assets/motion-mode.js?v=touch1"></script>
 <script src="assets/dig-intro.js?v=motion1"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="assets/home-main.css?v=desktop-motion2">
 <link rel="stylesheet" href="assets/work-showcase.css?v=motion1">
 <link rel="stylesheet" href="assets/work-deck.css?v=motion1">
+<link rel="stylesheet" href="assets/touch-layout.css?v=touch1">
 </head>
 <body>
 
@@ -127,6 +128,11 @@
           </div>
         </div>
       </figure>
+      <div class="work-swipe-controls" aria-label="업무 화면 선택" role="group" hidden>
+        <button type="button" aria-label="첫 번째 모니터" aria-current="true"></button>
+        <button type="button" aria-label="두 번째 모니터"></button>
+        <button type="button" aria-label="세 번째 모니터"></button>
+      </div>
       <p class="work-capture-caption">실제 업무 화면입니다. 개인정보는 가렸습니다.</p>
     </div>
   </section>
@@ -209,10 +215,11 @@
   </section>
 </main>
 
-<script src="assets/home-main.js?v=motion1"></script>
+<script src="assets/home-main.js?v=touch1"></script>
 <script src="assets/water-lens.js?v=motion1"></script>
 <script src="assets/hero-loop.js?v=motion1"></script>
-<script src="assets/work-showcase.js?v=motion1"></script>
+<script src="assets/work-showcase.js?v=touch1"></script>
 <script src="assets/work-deck.js?v=motion1"></script>
+<script src="assets/touch-layout.js?v=touch1"></script>
 </body>
 </html>

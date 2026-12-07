@@ -9,7 +9,7 @@
   let frame = 0, coverShift = 0;
   function render() {
     frame = 0;
-    const active = motion.matches && !window.whatifMotion.matches;
+    const active = motion.matches && !window.whatifMotion.matches && !window.whatifFlowLayout.matches;
     scene.classList.toggle('is-scroll-demo', active);
     const box = scene.getBoundingClientRect();
     // The extra sticky runway is for the cover, not for slowing down the monitor sequence.
@@ -35,5 +35,6 @@
   addEventListener('resize', queue);
   motion.addEventListener('change', queue);
   window.whatifMotion.addEventListener('change', queue);
+  window.whatifFlowLayout.addEventListener('change', queue);
   render();
 })();
