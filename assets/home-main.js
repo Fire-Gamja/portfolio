@@ -130,7 +130,7 @@
     const direct = t.id === 'contact';
     const top = t.id === 'intro' ? opening.getBoundingClientRect().top + scrollY :
       t.id === 'about' && !openingMotion.matches
-        ? opening.getBoundingClientRect().top + scrollY + heroHeight * (roomyStory.matches ? 1.77 : 1.18)
+        ? opening.getBoundingClientRect().top + scrollY + heroHeight * (roomyStory.matches ? 1.92 : 1.18)
         : t.getBoundingClientRect().top + scrollY;
     scrollTo({ top, behavior: direct || reduce ? 'instant' : 'smooth' });
     if (direct) {
