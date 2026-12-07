@@ -87,8 +87,6 @@
   .nav > .pill { grid-column: 3; grid-row: 1; justify-self: end; white-space: nowrap; }
   .nav.scrolled { padding-top: 14px; padding-bottom: 14px; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
   .brand-tools { display: flex; align-items: center; gap: 18px; }
-  .motion-toggle { font: inherit; font-size: 13px; color: inherit; background: transparent; border: 1px solid currentColor; border-radius: 999px; padding: 7px 10px; cursor: pointer; white-space: nowrap; }
-  .motion-toggle[hidden] { display: none; }
   .logo { font-family: var(--serif); font-size: 28px; font-style: italic; font-weight: 400; letter-spacing: -.01em; }
   .nav ul { display: flex; align-items: center; gap: clamp(20px, 2.45vw, 46px); list-style: none; margin: 0; padding: 0; }
   .nav ul a, .ulink { position: relative; }
