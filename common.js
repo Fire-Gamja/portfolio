@@ -1,0 +1,75 @@
+// content.js의 내용을 화면에 채웁니다.
+{
+  const s = window.site;
+  const esc = v => String(v).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+  const link = (url, label, cls = '') => url
+    ? `<a class="${cls}" href="${esc(url)}">${esc(label)}</a>`
+    : `<button type="button" class="${cls}" data-empty="${esc(label)}">${esc(label)}</button>`;
+  const rows = list => list.map(r => `<li><span class="when">${esc(r.when)}</span><div><h3>${r.id ? link('#' + r.id, r.title, 'text') : 'url' in r ? link(r.url, r.title, 'text') : esc(r.title)}</h3><p>${esc(r.text)}</p></div></li>`).join('');
+
+  document.querySelectorAll('[data-fill]').forEach(e => { e.textContent = s[e.dataset.fill]; });
+  document.querySelectorAll('[data-link]').forEach(e => {
+    const k = e.dataset.link;
+    if (s[k] === null) return e.remove();
+    const url = k === 'resume' ? s.resume && '#resume' : k === 'email' && s.email ? 'mailto:' + s.email : s[k];
+    e.outerHTML = link(url, k === 'email' ? s.email || '[이메일 주소]' : e.textContent, e.className);
+  });
+  document.getElementById('projects').innerHTML = s.projects.map(p => `<article>
+    <div class="shot">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.alt || p.name + ' 화면')}">` : '<span>이미지 자리</span>'}</div>
+    <div class="about"><h3>${esc(p.name)}</h3><p>${esc(p.summary)}</p></div>
+    <div class="did"><dl><div><dt>디자인</dt><dd>${esc(p.design)}</dd></div><div><dt>개발</dt><dd>${esc(p.dev)}</dd></div></dl>
+    <p class="links">${p.site === null ? '' : link(p.site, '사이트 보기', 'text')}${p.code === null ? '' : link(p.code, '코드 보기', 'text')}</p></div>
+  </article>`).join('');
+  document.getElementById('career-list').innerHTML = rows(s.career);
+  document.getElementById('notes-list').innerHTML = rows(s.notes);
+
+  for (const k of ['career', 'notes']) if (!s[k].length) {
+    document.getElementById(k).hidden = true;
+    document.querySelector(`nav a[href="#${k}"]`).hidden = true;
+  }
+
+  // 주소 끝이 #글id 이면 그 글을 보여줍니다.
+  const post = document.getElementById('post');
+  const title = document.title;
+  const block = b => typeof b === 'string' ? `<p>${esc(b)}</p>`
+    : b.head ? `<h2>${esc(b.head)}</h2>`
+    : `<blockquote>${b.quote.map(q => `<p>“${esc(q)}”</p>`).join('')}</blockquote>`;
+  const cv = r => {
+    const list = (h, rows) => !rows.length ? '' : `<section class="plain"><h2>${esc(h)}</h2><ul>${rows.map(([a, b]) => `<li><span class="when">${esc(a)}</span><p>${esc(b)}</p></li>`).join('')}</ul></section>`;
+    return `<div class="cv"><div class="top"><h1 tabindex="-1">${esc(s.name)}</h1><p class="role">${esc(r.role)}</p><p>${esc(r.intro)}</p>
+      <p class="reachme"><a href="mailto:${esc(s.email)}">${esc(s.email)}</a><a href="${esc(s.github)}">${esc(s.github.replace('https://', ''))}</a></p></div>
+      ${list('경력', s.career.filter(c => c.job).map(c => [c.when, `${c.title}, ${c.text}`]))}
+      <section><h2>프로젝트</h2><ul>${r.projects.map(p => `<li><span class="when">${esc(p.when)}</span><div><h3>${esc(p.name)}</h3><p class="sub">${esc(p.role)}</p><ul class="pts">${p.did.map(d => `<li>${esc(d)}</li>`).join('')}</ul><p class="sub">${esc(p.tech)}</p></div></li>`).join('')}</ul></section>
+      ${list('기술', r.skills)}${list('학력', s.career.filter(c => !c.job).map(c => [c.when, `${c.title}, ${c.text}`]))}${r.more.map(m => list(...m)).join('')}
+      <p class="back"><a class="text" href="#top">처음으로 돌아가기</a></p></div>`;
+  };
+  const route = () => {
+    const id = location.hash.slice(1);
+    const n = id === 'resume' && s.resume ? { title: '이력서', cv: 1 } : s.notes.find(n => n.id && n.id === id);
+    const was = !post.hidden;
+    post.hidden = !n;
+    document.body.classList.toggle('reading', !!n);
+    document.title = n ? `${n.title} | ${s.name}` : title;
+    if (n) {
+      post.innerHTML = n.cv ? cv(s.resume) : `<p class="when">${esc(n.when)}</p><h1 tabindex="-1">${esc(n.title)}</h1>${n.body.map(block).join('')}<p><a class="text" href="#notes">기록으로 돌아가기</a></p>`;
+      scrollTo({ top: 0, behavior: 'instant' });
+      post.querySelector('h1').focus({ preventScroll: true });
+    } else if (was) {
+      const t = document.getElementById(id);
+      t && id !== 'top' ? t.scrollIntoView({ behavior: 'instant' }) : scrollTo({ top: 0, behavior: 'instant' });
+    }
+  };
+  addEventListener('hashchange', route);
+  route();
+
+  const toast = document.getElementById('toast');
+  let timer;
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-empty]');
+    if (!b) return;
+    toast.textContent = `"${b.dataset.empty}" 주소가 아직 비어 있어요.`;
+    toast.classList.add('on');
+    clearTimeout(timer);
+    timer = setTimeout(() => toast.classList.remove('on'), 2600);
+  });
+}
