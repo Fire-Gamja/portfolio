@@ -25,65 +25,42 @@
   box.addEventListener('close', () => { box.innerHTML = ''; document.documentElement.style.overflow = ''; });
   addEventListener('resize', () => box.style.setProperty('--s', Math.min(1, (innerHeight - 40) / 860)));
 
-  // 설계 선 그리기
-  const draw = (el, shapes) => {
-    const out = shapes.map(([k, x, y, w, h, a, b]) => {
-      if (k === 't') return a
-        ? `<text x="${x}" y="${y + h / 2}" font-size="${b}" dominant-baseline="central" textLength="${w}" lengthAdjust="spacingAndGlyphs">${esc(a)}</text>`
-        : `<path d="M${x} ${y + h * .3}h${w}M${x} ${y + h * .7}h${w * .7}"/>`;
-      const r = `<rect x="${x + .5}" y="${y + .5}" width="${Math.max(1, w - 1)}" height="${Math.max(1, h - 1)}" rx="${Math.min(a, w / 2, h / 2)}"/>`;
-      const cross = k === 'i' && w > 30 ? `<path class="x" d="M${x} ${y}L${x + w} ${y + h}M${x + w} ${y}L${x} ${y + h}"/>` : '';
-      const size = w > 120 && h > 60 ? `<text class="n" x="${x + w - 8}" y="${y + h - 10}" text-anchor="end">${w} × ${h}</text>` : '';
-      return r + cross + size;
-    }).join('');
-    el.innerHTML = `<svg viewBox="0 0 390 844" fill="none" stroke="#fff" aria-hidden="true"><style>.plan rect{stroke-width:1.2}.plan .x{opacity:.35}.plan text{fill:#fff;stroke:none;font-family:'IBM Plex Sans KR',sans-serif;font-weight:500}.plan .n{font:11px var(--mono);fill:#B9C4FF}</style>${out}</svg>`;
-  };
-
-  // 홈: 스크롤하면 설계 화면이 완성된 화면으로 바뀌는 장면
+  // 홈: 스크롤하면 기울어진 휴대폰이 커지며 정면을 보는 장면
   const scenes = document.getElementById('scenes');
   if (scenes) {
     const picks = list.filter(p => p.featured);
     scenes.innerHTML = picks.map(p => `<section class="scene" style="--c:${p.color}" aria-label="${esc(p.name)}"><div class="stick">
       <div class="copy"><p class="kind">${esc(p.kind)}</p><h3>${esc(p.name)}</h3><p class="sum">${esc(p.summary)}</p>
         <div class="acts"><button type="button" class="btn inv go">직접 써보기</button><a class="text" href="projects.html#${p.id}">자세히 보기</a></div></div>
-      <div class="device">${phone(p, `${pic(p)}<div class="plan"></div><div class="edge"></div><button type="button" class="play" aria-label="${esc(p.name)} 직접 써보기"><span>눌러서 써보기</span></button>`)}
-        <label class="wipe"><span>코드</span><input type="range" min="0" max="100" value="100" aria-label="${esc(p.name)}의 설계 선과 완성 화면 사이 경계"><span>디자인</span></label></div>
+      <div class="device">${phone(p, `${pic(p)}<button type="button" class="play" aria-label="${esc(p.name)} 직접 써보기"></button>`)}</div>
     </div></section>`).join('');
 
     const parts = [...scenes.children].map((el, i) => {
       const p = picks[i], q = s => el.querySelector(s);
-      const screen = q('.screen'), plan = q('.plan'), input = q('.wipe input');
-      const o = { el, p, at: 100, held: false };
-      const at = v => { o.at = v; screen.style.setProperty('--at', v + '%'); input.value = v; };
+      const screen = q('.screen');
       const live = () => screen.querySelector('iframe');
-      const refresh = () => { const f = live(); try { if (f?.contentDocument?.body) { const s = scanPlan(f.contentDocument, 390, 844); if (s.length > 4) draw(plan, s); } } catch { /* 이전 설계 선을 그대로 둡니다. */ } };
       const start = () => {
         if (small.matches) return open(p);
         if (!live()) { screen.querySelector('img').insertAdjacentHTML('afterend', frame(p)); const f = live(); f.style.opacity = 0; f.onload = () => setTimeout(() => { f.style.opacity = 1; }, 900); }
-        o.held = true; at(100); screen.classList.add('live');
+        screen.classList.add('live');
         live().focus({ preventScroll: true });
       };
-      draw(plan, window.plans[p.demo]);
-      input.addEventListener('input', () => { o.held = true; if (live()) refresh(); at(+input.value); });
-      setInterval(() => { if (o.on && o.at < 100 && live()) refresh(); }, 900);
       q('.play').addEventListener('click', start);
       q('.go').addEventListener('click', start);
-      const fit = () => { const d = q('.device').getBoundingClientRect(), w = q('.device').clientWidth, h = q('.device').clientHeight - 62; if (d) el.style.setProperty('--s', Math.max(.4, Math.min(1, w / 420, h / 860)).toFixed(3)); };
+      const fit = () => { const d = q('.device').getBoundingClientRect(), w = q('.device').clientWidth, h = q('.device').clientHeight; if (d) el.style.setProperty('--s', Math.max(.4, Math.min(1, w / 420, h / 860)).toFixed(3)); };
       new ResizeObserver(fit).observe(q('.device')); fit();
-      return Object.assign(o, { set: at, screen });
+      return { el, screen };
     });
 
     const move = () => {
       for (const o of parts) {
         const r = o.el.getBoundingClientRect(), vh = innerHeight;
-        o.on = r.top < vh && r.bottom > 0;
-        if (!o.on) { o.held = false; o.screen.classList.remove('live'); continue; }
-        if (calm.matches) { if (!o.held) o.set(100); continue; }
+        if (r.top >= vh || r.bottom <= 0) { o.screen.classList.remove('live'); continue; }
+        if (calm.matches) continue;
         const enter = clamp((vh - r.top) / vh), stay = clamp(-r.top / (r.height - vh));
         o.el.style.setProperty('--in', ease(enter));
         o.el.style.setProperty('--text', ease((enter - .55) / .45));
         o.el.style.setProperty('--turn', ease((enter - .3) / .7 * .7 + stay * 1.2));
-        if (!o.held) o.set(Math.round(clamp((stay - .12) / .55) * 100));
       }
     };
     let tick;
@@ -99,7 +76,7 @@
       <h2><button type="button" class="head" aria-expanded="false" aria-controls="more-${p.id}"><b>${esc(p.name)}</b><span>${esc(p.kind)}<br>${esc(p.when)}</span>
         <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M14 3v22M3 14h22"/></svg></button></h2>
       <div class="more" id="more-${p.id}"><div><div class="panel${p.demo ? '' : ' wide'}">
-        ${p.demo ? phone(p, `${pic(p)}<button type="button" class="play" aria-label="${esc(p.name)} 직접 써보기"><span>눌러서 써보기</span></button>`) : `<img class="web" src="${esc(p.image)}" alt="${esc(p.alt)}" loading="lazy">`}
+        ${p.demo ? phone(p, `${pic(p)}<button type="button" class="play" aria-label="${esc(p.name)} 직접 써보기"></button>`) : `<img class="web" src="${esc(p.image)}" alt="${esc(p.alt)}" loading="lazy">`}
         <div><p class="sum">${esc(p.summary)}</p><dl><div><dt>디자인</dt><dd>${esc(p.design)}</dd></div><div><dt>개발</dt><dd>${esc(p.dev)}</dd></div></dl>
         <div class="acts">${p.demo ? '<button type="button" class="btn inv go">직접 써보기</button>' : ''}${ext(p.site, '사이트 보기')}${ext(p.code, '코드 보기')}</div></div>
       </div></div></div></section>`).join('');
