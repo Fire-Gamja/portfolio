@@ -70,7 +70,7 @@
     timer = setTimeout(() => toast.classList.remove('on'), 2600);
   });
 
-  // 상단바: 내리면 숨고 올리면 나타납니다. 색은 바 아래에 있는 장면을 따라갑니다.
+  // 상단바: 내리면 숨고 올리면 나타납니다. 색은 바 아래에 있는 화면을 따라갑니다.
   const bar = document.querySelector('header');
   let last = scrollY, wait;
   const paint = () => {
@@ -79,7 +79,7 @@
     if (y <= bar.offsetHeight) bar.classList.remove('away');
     else if (Math.abs(gap) >= 6) bar.classList.toggle('away', gap > 0);
     if (Math.abs(gap) >= 6 || y === 0) last = y;
-    const under = [...document.querySelectorAll('.scene,.row.open,footer')].find(e => { const r = e.getBoundingClientRect(); return r.height && r.top <= 36 && r.bottom > 36; });
+    const under = [...document.querySelectorAll('#desk.open,.row.open,footer')].find(e => { const r = e.getBoundingClientRect(); return r.height && r.top <= 36 && r.bottom > 36; });
     bar.classList.toggle('on', !!under);
     bar.classList.toggle('float', y > 0);
     bar.style.setProperty('--bar', !under ? '' : under.matches('footer') ? 'var(--blue)' : under.style.getPropertyValue('--c'));

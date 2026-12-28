@@ -7,30 +7,30 @@ window.site = {
   email: 'dldlswns147@kakao.com',
   github: 'https://github.com/Fire-Gamja',
   linkedin: null,       // 주소가 생기면 'https://...'로 바꾸면 버튼이 나타납니다.
-  // featured: true인 프로젝트는 홈에서 크게 나옵니다. 프로젝트 페이지에는 모두 나옵니다.
-  // demo는 demo 폴더 안의 체험판 이름, color는 장면의 배경색, note는 버튼 아래 작은 안내입니다.
+  // 홈의 카드와 프로젝트 페이지에 이 순서대로 나옵니다.
+  // demo는 demo 폴더 안의 체험판 이름, color는 카드와 배경의 색, note는 버튼 아래 작은 안내, icon은 휴대폰 홈의 앱 아이콘입니다.
   projects: [
-    { id: 'media-on', name: 'MEDIA ON', kind: '개인 프로젝트', when: '2026', featured: true, demo: 'media-on', note: '체험판은 예시 데이터로 움직이며, 입력한 내용은 전송되지 않습니다.', color: '#182366',
+    { id: 'media-on', icon: 'images/icons/media-on.webp', name: 'MEDIA ON', kind: '개인 프로젝트', when: '2026', demo: 'media-on', note: '체험판은 예시 데이터로 움직이며, 입력한 내용은 전송되지 않습니다.', color: '#182366',
       summary: '공지, 기자재와 실습실 신청, 조교 문의를 한곳에 모은 서원대학교 미디어콘텐츠학부 앱',
       design: '화면 흐름부터 피그마 화면, 아이콘과 이미지까지 직접 디자인했습니다. 자주 찾는 일은 홈의 신청 현황과 빠른 메뉴로 모았습니다.',
       dev: 'Expo(React Native)와 Supabase로 학생 화면과 관리자 화면, 푸시 알림, 다국어 설정을 구현했습니다.',
       image: 'images/media-on.webp?v=4', alt: 'MEDIA ON 앱의 홈 화면', site: null, code: 'https://github.com/Fire-Gamja/media-on' },
-    { id: 'lottehotel', name: '롯데호텔 리뉴얼', kind: '졸업 작품 · 1인 개발', when: '2025', featured: true, demo: 'lottehotel', note: '졸업 작품 · 예시로만 동작', color: '#5E4B3D',
+    { id: 'lottehotel', icon: 'images/icons/lottehotel.webp', name: '롯데호텔 리뉴얼', kind: '졸업 작품 · 1인 개발', when: '2025', demo: 'lottehotel', note: '졸업 작품 · 예시로만 동작', color: '#5E4B3D',
       summary: '호텔 찾기부터 결제까지, 예약 과정을 다시 설계한 앱',
       design: '기존 앱을 참고해 호텔, 날짜, 인원, 객실, 옵션, 결제가 단계별로 이어지도록 재해석했습니다.',
       dev: 'React Native(Expo)와 Zustand로 날짜별 최저 요금 달력과 객실 선택, 예약 이어하기, 결제 화면을 구현했습니다. 요금과 결제는 예시로 동작합니다.',
       image: 'images/lottehotel.webp?v=4', alt: '롯데호텔 리뉴얼 앱의 홈 화면', site: null, code: 'https://github.com/Fire-Gamja/lottehotel-app' },
-    { id: 'lyrilo', name: 'Lyrilo', kind: '개인 프로젝트', when: '2026', featured: true, demo: 'lyrilo', note: '체험판의 노래는 AI로 만든 곡이고, 채점은 예시입니다.', color: '#2B2358',
+    { id: 'lyrilo', icon: 'images/icons/lyrilo.webp', name: 'Lyrilo', kind: '개인 프로젝트', when: '2026', demo: 'lyrilo', note: '체험판의 노래는 AI로 만든 곡이고, 채점은 예시입니다.', color: '#2B2358',
       summary: '노래를 한 줄씩 따라 부르며 발음을 익히는 외국어 학습 앱',
       design: '노래방 무대를 주제로, 곡을 고르고 부르고 결과를 확인하는 흐름을 한 손으로 이어가게 구성했습니다.',
       dev: 'Expo(React Native)로 만들었습니다. 음성 인식으로 부른 가사를 비교해 점수를 보여주고, 자주 틀린 단어는 복습으로 모읍니다. 소셜 로그인과 곡별 랭킹은 Supabase로 연결했습니다. AI 도구를 활용해 개발했습니다.',
       image: 'images/lyrilo.webp?v=5', alt: 'Lyrilo 앱의 노래 고르기 화면', site: null, code: null },
-    { id: 'graduation', name: '2025 졸업전시 홈페이지', kind: '팀 프로젝트', when: '2025', color: '#10131C',
+    { id: 'graduation', icon: 'images/icons/graduation.webp', name: '2025 졸업전시 홈페이지', kind: '팀 프로젝트', when: '2025', color: '#10131C',
       summary: '서원대학교 미디어콘텐츠학부 졸업전시를 소개하는 웹사이트',
       design: '갤러리와 방명록 화면을 맡아 휴대폰에서도 보기 좋게 다듬었습니다.',
       dev: 'React로 갤러리와 방명록을 만들고 방명록의 글 불러오기와 남기기를 서버에 연결했습니다.',
       image: 'images/graduation.jpg', alt: '2025 졸업전시 홈페이지의 첫 화면', site: 'https://media.seowon.ac.kr/2025', code: 'https://github.com/limhyeonggeun/2025-media-contents-homepage' },
-    { id: 'day-detour', name: '딴데', kind: '개인 프로젝트', when: '2026', demo: 'day-detour', note: '체험판은 예시 장소와 예시 친구로 움직입니다.', color: '#7A1B3F',
+    { id: 'day-detour', icon: 'images/icons/day-detour.webp', name: '딴데', kind: '개인 프로젝트', when: '2026', demo: 'day-detour', note: '체험판은 예시 장소와 예시 친구로 움직입니다.', color: '#7A1B3F',
       summary: '오늘 쓸 돈과 지금 위치, 다녀온 기록으로 다음에 갈 곳을 골라주는 앱',
       design: '큰 질문 하나와 하단 버튼 하나로 빨리 결정하도록 하고, 강조색은 라즈베리 하나만 썼습니다.',
       dev: 'Expo(React Native)와 Supabase로 다음 장소 추천, 친구와 함께 보기, 커뮤니티, 방문 기록을 구현했습니다. AI 도구를 활용해 개발했습니다.',

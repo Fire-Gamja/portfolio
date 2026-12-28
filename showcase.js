@@ -1,10 +1,7 @@
-// 대표작 장면(홈)과 프로젝트 목록(projects.html), 앱 체험판 창을 만듭니다.
+// 프로젝트 목록(projects.html)과 앱 체험판 창을 만듭니다. 홈의 카드는 desk.js에 있습니다.
 {
   const esc = v => String(v).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   const list = window.site.projects;
-  const small = matchMedia('(max-width:760px)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const clamp = v => Math.max(0, Math.min(1, v));
-  const ease = v => 1 - (1 - clamp(v)) ** 3;
   const ext = (url, label) => url ? `<a class="text" href="${esc(url)}">${label}</a>` : '';
   const frame = p => `<iframe src="demo/${p.demo}/" title="${esc(p.name)} 체험판" allow="autoplay; microphone"></iframe>`;
   const phone = (p, inner) => `<div class="fit"><div class="phone"><div class="screen">${inner}</div></div></div>`;
@@ -26,49 +23,7 @@
   box.addEventListener('close', () => { box.innerHTML = ''; document.documentElement.style.overflow = ''; });
   addEventListener('resize', () => box.style.setProperty('--s', Math.min(1, (innerHeight - 40) / 860)));
 
-  // 홈: 스크롤하면 기울어진 휴대폰이 커지며 정면을 보는 장면
-  const scenes = document.getElementById('scenes');
-  if (scenes) {
-    const picks = list.filter(p => p.featured);
-    scenes.innerHTML = picks.map(p => `<section class="scene" style="--c:${p.color}" aria-label="${esc(p.name)}"><div class="stick">
-      <div class="copy"><p class="kind">${esc(p.kind)}</p><h3>${esc(p.name)}</h3><p class="sum">${esc(p.summary)}</p>
-        <div class="acts"><button type="button" class="btn inv go">직접 써보기</button><a class="text" href="projects.html#${p.id}">자세히 보기</a></div>${note(p)}</div>
-      <div class="device">${phone(p, `${pic(p)}<button type="button" class="play" aria-label="${esc(p.name)} 직접 써보기"></button>`)}</div>
-    </div></section>`).join('');
-
-    const parts = [...scenes.children].map((el, i) => {
-      const p = picks[i], q = s => el.querySelector(s);
-      const screen = q('.screen');
-      const live = () => screen.querySelector('iframe');
-      const start = () => {
-        if (small.matches) return open(p);
-        if (!live()) { screen.querySelector('img').insertAdjacentHTML('afterend', frame(p)); const f = live(); f.style.opacity = 0; f.onload = () => setTimeout(() => { f.style.opacity = 1; }, 900); }
-        screen.classList.add('live');
-        live().focus({ preventScroll: true });
-      };
-      q('.play').addEventListener('click', start);
-      q('.go').addEventListener('click', start);
-      const fit = () => { const d = q('.device').getBoundingClientRect(), w = q('.device').clientWidth, h = q('.device').clientHeight; if (d) el.style.setProperty('--s', Math.max(.4, Math.min(1, w / 420, h / 860)).toFixed(3)); };
-      new ResizeObserver(fit).observe(q('.device')); fit();
-      return { el, screen };
-    });
-
-    const move = () => {
-      for (const o of parts) {
-        const r = o.el.getBoundingClientRect(), vh = innerHeight;
-        if (r.top >= vh || r.bottom <= 0) { o.screen.classList.remove('live'); continue; }
-        if (calm.matches) continue;
-        const enter = clamp((vh - r.top) / vh), stay = clamp(-r.top / (r.height - vh));
-        o.el.style.setProperty('--in', ease(enter));
-        o.el.style.setProperty('--text', ease((enter - .55) / .45));
-        o.el.style.setProperty('--turn', ease((enter - .3) / .7 * .7 + stay * 1.2));
-      }
-    };
-    let tick;
-    addEventListener('scroll', () => { tick ??= requestAnimationFrame(() => { tick = null; move(); }); }, { passive: true });
-    addEventListener('resize', move);
-    move();
-  }
+  window.site.parts = { esc, phone, frame, pic, ext, note, tryOut: open };
 
   // 프로젝트 페이지: 제목을 누르면 펼쳐지는 목록
   const rows = document.getElementById('rows');

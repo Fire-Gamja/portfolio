@@ -1,0 +1,160 @@
+// 홈의 프로젝트 바탕: 컴퓨터에서는 부채꼴 카드, 휴대폰에서는 앱 아이콘입니다.
+// 누르면 설명이 지니처럼 빨려 나오고, 닫으면 다시 빨려 들어갑니다.
+{
+  const desk = document.getElementById('desk');
+  const list = window.site.projects;
+  const { esc, phone, frame, pic, ext, note, tryOut } = window.site.parts;
+  const small = matchMedia('(max-width:760px)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const mix = (a, b, t) => a + (b - a) * t;
+  const unit = v => Math.max(0, Math.min(1, v));
+  const smooth = t => t * t * (3 - 2 * t);
+
+  desk.innerHTML = `<div class="say"><h2>프로젝트</h2><p><span class="pc">카드를</span><span class="mo">앱을</span> 누르면 설명이 나옵니다.</p><a class="text" href="projects.html">목록으로 보기</a></div>
+    <div class="hand">${list.map((p, i) => `<button type="button" class="card" style="--i:${i};--c:${p.color}" aria-haspopup="dialog"><b>${esc(p.name)}</b><img src="${esc(p.image)}" alt="" draggable="false"><i><img src="${esc(p.icon)}" alt="" draggable="false"></i></button>`).join('')}</div>
+    <div class="win" role="dialog" aria-label="프로젝트"></div><canvas aria-hidden="true"></canvas>`;
+  const hand = desk.querySelector('.hand'), cards = [...hand.children], win = desk.querySelector('.win'), canvas = desk.querySelector('canvas');
+  const pen = canvas.getContext('2d');
+  let now = -1, busy = false;
+
+  const box = e => { const a = e.getBoundingClientRect(), d = desk.getBoundingClientRect(); return { x: a.left - d.left, y: a.top - d.top, w: a.width, h: a.height }; };
+  const spot = c => box(small.matches ? c.querySelector('i') : c);   // 창이 드나드는 자리
+  const skip = () => document.dispatchEvent(new Event('barskip'));
+
+  const fill = p => {
+    win.setAttribute('aria-label', p.name);
+    win.classList.toggle('wide', !p.demo);
+    win.classList.remove('app');
+    win.innerHTML = `<div class="top"><b>${esc(p.name)}</b><button type="button" class="shut">닫기</button></div>
+      <div class="body"><div class="info"><div class="words"><p class="kind">${esc(p.kind)}, ${esc(p.when)}</p><h3>${esc(p.name)}</h3><p class="sum">${esc(p.summary)}</p></div>
+        <div class="shot" style="background:${p.color}">${p.demo ? phone(p, pic(p)) : `<img class="web" src="${esc(p.image)}" alt="${esc(p.alt)}">`}</div>
+        <dl class="words"><div><dt>디자인</dt><dd>${esc(p.design)}</dd></div><div><dt>개발</dt><dd>${esc(p.dev)}</dd></div></dl>${p.note ? `<div class="words">${note(p)}</div>` : ''}
+        <div class="acts words">${p.demo ? '<button type="button" class="btn main go">직접 써보기</button>' : ''}${ext(p.site, '사이트 보기')}${ext(p.code, '코드 보기')}</div></div>
+        ${p.demo ? '<div class="emu"></div>' : ''}</div>`;
+    win.querySelector('.shut').addEventListener('click', () => shut());
+    win.querySelector('.go')?.addEventListener('click', () => small.matches ? tryOut(p) : win.classList.contains('app') ? rest() : play(p));
+    size();
+  };
+  // 설명과 앱의 비율은 7:3입니다. 앱이 너무 작아지지 않게 300px보다 좁히지 않습니다.
+  const size = () => {
+    const e = win.querySelector('.emu');
+    if (!e) return;
+    const wide = Math.max(300, win.clientWidth * .3), tall = win.querySelector('.body').clientHeight;
+    win.style.setProperty('--e', wide + 'px');
+    e.style.setProperty('--s', Math.max(.3, Math.min(1, (wide - 36) / 406, (tall - 32) / 860)).toFixed(4));
+  };
+
+  // 창의 모습을 그림 한 장으로 옮겨 그립니다.
+  const shoot = async () => {
+    const r = box(win), k = Math.min(2, devicePixelRatio || 1), s = document.createElement('canvas');
+    s.width = Math.round(r.w * k); s.height = Math.round(r.h * k);
+    const c = s.getContext('2d'); c.scale(k, k);
+    const shape = (e, color) => { const b = box(e); c.beginPath(); c.roundRect(b.x - r.x, b.y - r.y, b.w, b.h, parseFloat(getComputedStyle(e).borderRadius) * (e.offsetWidth ? b.w / e.offsetWidth : 1)); if (color) { c.fillStyle = color; c.fill(); } return b; };
+    shape(win, '#fff');
+    const top = box(win.querySelector('.top'));
+    c.fillStyle = '#C3CAD8'; c.fillRect(0, top.y - r.y + top.h - 1, r.w, 1);
+    const area = win.querySelector('.shot'), ph = area.querySelector('.phone'), img = area.querySelector('img');
+    await img.decode().catch(() => {});
+    c.beginPath(); { const i = box(win.querySelector('.info')); c.rect(i.x - r.x, i.y - r.y, i.w, i.h); } c.clip();
+    shape(area, getComputedStyle(area).backgroundColor); c.clip();
+    if (ph) { shape(ph, '#0A0C12'); shape(area.querySelector('.screen')); c.clip(); }
+    const b = box(img);
+    if (img.naturalWidth) c.drawImage(img, b.x - r.x, b.y - r.y, b.w, b.h);
+    return { s, r, k };
+  };
+
+  // back이 false면 카드에서 창으로, true면 창에서 카드로 움직입니다.
+  const genie = ({ s, r, k }, to, back) => new Promise(done => {
+    const W = desk.clientWidth, H = desk.clientHeight, time = back ? 480 : 560;
+    canvas.width = W * k; canvas.height = H * k; canvas.style.display = 'block';
+    const floor = small.matches ? r.y + r.h : Math.max(to.y, r.y + 60), step = Math.max(1, k);
+    const draw = q => {   // q: 0이면 창, 1이면 카드
+      const bend = smooth(unit(q / .5)), slide = smooth(unit((q - .22) / .78));
+      const y0 = mix(r.y, to.y, slide) * k, y1 = mix(r.y + r.h, to.y + to.h, bend) * k;
+      pen.clearRect(0, 0, canvas.width, canvas.height);
+      const tall = Math.max(1, y1 - y0);
+      for (let y = Math.max(0, y0); y < Math.min(y1, canvas.height); y += step) {
+        const n = bend * smooth(unit((y / k - r.y) / (floor - r.y))), t = small.matches ? 1 - (1 - n) * (1 - slide) : n;
+        const x0 = mix(r.x, to.x, t) * k, x1 = mix(r.x + r.w, to.x + to.w, t) * k;
+        const sy = Math.min(s.height - 1, (y - y0) / tall * s.height), sh = Math.min(s.height - sy, Math.max(1, step / tall * s.height));
+        pen.drawImage(s, 0, sy, s.width, sh, x0, y, x1 - x0, step + .6);
+      }
+    };
+    const start = performance.now();
+    const run = t => {
+      const v = unit((t - start) / time);
+      draw(back ? v : 1 - v);
+      v < 1 ? requestAnimationFrame(run) : done();
+    };
+    draw(back ? 0 : 1);
+    requestAnimationFrame(run);
+  });
+  const wipe = () => { canvas.style.display = 'none'; canvas.width = canvas.height = 1; };
+
+  // 직접 써보기: 설명 옆에 앱이 열립니다.
+  const play = p => {
+    const e = win.querySelector('.emu');
+    e.innerHTML = phone(p, pic(p) + frame(p));
+    win.querySelector('.go').textContent = '앱 닫기';
+    win.classList.add('app');
+    const f = e.querySelector('iframe');
+    f.style.opacity = 0;
+    f.onload = () => {
+      setTimeout(() => { f.style.opacity = 1; }, 900);
+      try { f.contentWindow.addEventListener('keydown', k => { if (k.key === 'Escape') shut(); }); } catch {}
+    };
+  };
+  const rest = () => {
+    win.classList.remove('app');
+    win.querySelector('iframe')?.remove();
+    win.querySelector('.go').textContent = '직접 써보기';
+  };
+
+  const show = async i => {
+    if (busy || i === now) return;
+    if (now >= 0) await shut(true);
+    busy = true;
+    const p = list[i], from = spot(cards[i]);
+    fill(p);
+    if (Math.abs(desk.getBoundingClientRect().top) > 2) scrollTo({ top: desk.getBoundingClientRect().top + scrollY, behavior: calm.matches ? 'instant' : 'smooth' });
+    desk.style.setProperty('--c', p.color);
+    if (!calm.matches) {
+      const shot = await shoot();
+      cards[i].classList.add('out');
+      desk.classList.add('open');
+      await genie(shot, from, false);
+    } else { cards[i].classList.add('out'); desk.classList.add('open'); }
+    win.classList.add('shown');
+    wipe();
+    now = i; busy = false;
+    skip();
+    win.querySelector('.shut').focus({ preventScroll: true, focusVisible: false });
+  };
+
+  // next: 바로 다른 카드를 열 때는 카드가 부채꼴로 돌아가지 않고 기다립니다.
+  const shut = async (next, quick) => {
+    if (busy || now < 0) return;
+    busy = true;
+    const i = now, card = cards[i];
+    if (win.classList.contains('app')) { win.classList.add('snap'); rest(); }
+    if (!calm.matches && !quick) {
+      const shot = await shoot();
+      const to = spot(card);
+      const run = genie(shot, to, true);
+      win.classList.remove('shown');
+      await run;
+    }
+    win.classList.remove('shown');
+    wipe();
+    win.classList.remove('snap');
+    card.classList.remove('out');
+    now = -1; busy = false;
+    if (next !== true) { desk.classList.remove('open'); if (!quick) card.focus({ preventScroll: true, focusVisible: false }); }
+    skip();
+  };
+
+  addEventListener('resize', size);
+  cards.forEach((c, i) => c.addEventListener('click', () => show(i)));
+  desk.addEventListener('click', e => { if (e.target === desk || e.target === hand) shut(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !document.querySelector('dialog[open]')) shut(); });
+  new IntersectionObserver(([e]) => { if (!e.isIntersecting) shut(false, true); }).observe(desk);
+}
