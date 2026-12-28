@@ -10,87 +10,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
-<style>
-:root{color-scheme:light;--ground:#F3F6FB;--paper:#fff;--ink:#10131C;--muted:#4A5162;--blue:#1D3CFF;--line:#C3CAD8;--slot:#DDE3EE;--guide:#B9C4FF;--x:clamp(20px,4.5vw,64px)}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.65 'IBM Plex Sans KR',sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
-h1,h2,h3,p,dl,dd,ul{margin:0;padding:0}ul{list-style:none}
-a,button{color:inherit;font:inherit}
-button{background:none;border:0;padding:0;cursor:pointer;text-align:start}
-:focus-visible{outline:3px solid currentColor;outline-offset:4px}
-.text{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:5px;font-weight:600}
-.text:hover{text-decoration-thickness:3px}
-.btn{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;font-size:17px;font-weight:600;text-decoration:none;transition:background .15s,color .15s}
-.main{background:var(--blue);color:#fff}.main:hover{background:var(--ink)}.main:focus-visible{outline-color:var(--ink)}
-.side{box-shadow:inset 0 0 0 2px var(--ink)}.side:hover{background:var(--ink);color:#fff}
-.inv{background:#fff;color:var(--ink)}.inv:hover{background:var(--ink);color:#fff}
-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;padding:14px var(--x)}
-header a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}header a:hover{color:var(--blue)}
-header>a{font-size:19px;font-weight:700}
-nav{display:flex;gap:clamp(16px,2.4vw,32px)}
-
-.hero{--at:50%;position:relative;display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize}
-.face{grid-area:1/1;position:relative;min-height:clamp(560px,48.6vw,760px);padding:44px var(--x) 120px;display:flex;flex-direction:column;justify-content:flex-end;background:var(--paper)}
-.big{font-size:clamp(46px,13.2vw,208px);line-height:1.16;font-weight:700;letter-spacing:-.045em;white-space:nowrap}
-.code{background:var(--blue);color:#fff;clip-path:inset(0 0 0 var(--at))}
-.code .big{color:transparent;-webkit-text-stroke:clamp(1px,.14vw,2px) #fff}
-.code .big span{display:block;width:max-content;outline:1px dashed var(--guide)}
-pre{position:absolute;top:44px;right:var(--x);margin:0;font:14px/1.7 'IBM Plex Mono','IBM Plex Sans KR',monospace}
-.bar{position:absolute;inset:0 auto 0 var(--at);width:2px;margin-left:-1px;background:var(--ink)}
-.hero svg{position:absolute;left:var(--at);bottom:36px;margin-left:-28px;pointer-events:none}
-.hero input{position:absolute;left:0;bottom:36px;width:100%;height:56px;margin:0;opacity:0;cursor:ew-resize}
-.hero input:focus-visible+svg{outline:3px solid var(--ink);outline-offset:4px;border-radius:50%}
-
-.intro{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px 64px;padding:56px var(--x)}
-.intro>p{flex:1 1 320px;max-width:36em;font-size:clamp(18px,1.5vw,21px)}
-.intro>p span{display:block}
-.acts{display:flex;flex-wrap:wrap;gap:12px}
-h2{font-size:clamp(34px,4.2vw,60px);line-height:1.2;letter-spacing:-.035em}
-#work{padding:72px var(--x) 120px}
-#projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:88px 32px;margin-top:48px}
-article{display:flex;flex-direction:column;gap:24px}
-.shot{aspect-ratio:4/3;background:var(--slot);color:var(--muted);display:grid;place-items:center;overflow:hidden}
-.shot img{width:100%;height:100%;object-fit:cover}
-article h3{font-size:30px;line-height:1.3;letter-spacing:-.02em}
-.about p{font-size:18px;margin-top:8px}
-dl{display:flex;flex-wrap:wrap;gap:18px 40px}dl div{flex:1 1 200px}
-dt{font-weight:600}dl div+div dt{color:var(--blue)}dd{color:var(--muted)}
-.links{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:12px}
-article:first-child{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 64px}
-article:first-child .shot{grid-column:1/-1;aspect-ratio:2/1}
-article:first-child h3{font-size:clamp(30px,3.1vw,44px)}
-.lists{background:var(--paper);padding:112px var(--x);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:72px 64px}
-.lists ul{margin-top:36px}
-li{display:flex;gap:24px;padding:22px 0;border-top:1px solid var(--line)}
-.when{flex:0 0 104px;color:var(--muted)}li h3{font-size:19px;line-height:1.45;font-weight:600}li p{color:var(--muted)}li .text{min-height:0}
-footer{background:var(--blue);color:#fff;padding:112px var(--x) 40px}
-footer h2{font-size:clamp(36px,6.4vw,92px)}
-.reach{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;margin-top:40px}.reach .text{font-size:20px}
-.end{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px;margin-top:72px}.end div{display:flex;gap:24px}.end .text{font-weight:400}
-#toast{position:fixed;left:50%;bottom:24px;translate:-50% 20px;opacity:0;visibility:hidden;background:var(--ink);color:#fff;padding:14px 20px;width:max-content;max-width:calc(100vw - 32px);box-shadow:0 0 0 2px #fff;transition:.2s}
-#toast.on{opacity:1;visibility:visible;translate:-50% 0}
-@media(max-width:760px){.face{min-height:560px;padding-bottom:112px}pre{top:28px;font-size:13px}#work{padding-block:48px 72px}#projects,.lists,article:first-child{grid-template-columns:minmax(0,1fr)}#projects{gap:64px;margin-top:32px}article:first-child{gap:24px}article:first-child .shot{aspect-ratio:4/3}.intro{padding-block:40px}.lists,footer{padding-top:72px}.lists{padding-bottom:72px}.long{display:none}.when{flex-basis:80px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-body.reading>:not(header,footer,#post,#toast){display:none}
-body.reading main>:not(#post,footer){display:none}
-#post{background:var(--paper);padding:clamp(48px,8vw,112px) var(--x)}#post>*{max-width:38em;margin-inline:auto}
-#post h1{font-size:clamp(34px,5vw,60px);line-height:1.2;letter-spacing:-.035em;margin-block:8px 40px;max-width:min(100%,684px);outline:0}
-#post>p{font-size:18px;line-height:1.8;margin-block:20px}#post h2{font-size:26px;margin-block:64px 0;max-width:684px}
-#post blockquote{margin-block:64px 28px;max-width:684px;background:var(--blue);color:#fff;padding:28px 32px;font-size:clamp(21px,2.4vw,27px);line-height:1.5;font-weight:600}
-#post>.cv{max-width:900px}.cv h1{margin:0!important;max-width:none!important}.cv .role{font-size:22px;font-weight:700;color:var(--blue);margin:4px 0 16px}.cv .top>p{max-width:40em}
-.reachme{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:12px}.reachme a{min-height:44px;display:inline-flex;align-items:center}
-.cv section{margin-top:44px}#post .cv h2{font-size:22px;margin:0 0 4px;letter-spacing:-.02em}
-.cv li{padding:16px 0;gap:8px 24px}.cv .when{flex:0 0 150px}.cv li p{color:var(--ink)}.cv li .sub{color:var(--muted)}.cv li h3{font-size:20px}
-.cv .pts{list-style:disc;padding-left:1.15em;margin:8px 0}.cv .pts li{display:list-item;border:0;padding:2px 0}.cv .back{margin-top:40px}
-@media(max-width:600px){.cv ul:not(.pts)>li{flex-direction:column}.cv .when{flex:none}}
-@media print{@page{size:A4;margin:11mm 15mm 9mm}body{background:#fff;font-size:9.3pt;line-height:1.42;-webkit-print-color-adjust:exact}header,footer,#toast,.cv .back{display:none!important}#post{padding:0}#post .cv h1{font-size:25pt}.cv .role{font-size:12.5pt;margin:0 0 5pt}.cv .top>p{max-width:none}.reachme{margin-top:3pt}.reachme a{min-height:0}.cv section{margin-top:11pt;display:grid;grid-template-columns:1fr}#post .cv h2{font-size:11.5pt;margin-bottom:2pt}.cv li{padding:3.5pt 0;break-inside:avoid;gap:0 14pt}.cv ul:not(.pts)>li{flex-direction:row}.cv .when{flex:0 0 92pt}.cv li h3{font-size:11pt}.cv .pts{margin:1.5pt 0}.cv .pts li{padding:0;border:0}.cv section{margin-top:6.5pt;break-inside:avoid}.cv section:has(.pts){break-inside:auto}.cv li h3,.cv li h3+.sub{display:inline}.cv li h3+.sub{margin-left:8pt}.cv .plain li{padding:1pt 0;border:0}.cv .plain h2{border-bottom:.6pt solid #999;padding-bottom:1.5pt}}
-[hidden]{display:none!important}
-.lists:has(section[hidden]){grid-template-columns:minmax(0,1fr)}
-</style>
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
-<header><a href="#top" data-fill="name"></a><nav aria-label="주 메뉴"><a href="#work">작업</a><a href="#notes">기록</a><a href="#career">이력</a><a href="#contact">연락</a></nav></header>
+<header><a href="#top" data-fill="name"></a><nav aria-label="주 메뉴"><a href="projects.html">프로젝트</a><a href="#notes">기록</a><a href="#career">이력</a><a href="#contact">연락</a></nav></header>
 <div id="post" hidden></div>
 <main>
 <section class="hero" id="top">
@@ -112,14 +35,18 @@ body.reading main>:not(#post,footer){display:none}
   <input id="split" type="range" min="0" max="100" step="1" value="50" aria-label="디자인과 코드 사이 경계 위치">
   <svg aria-hidden="true" width="56" height="56" viewBox="0 0 56 56" fill="none"><circle cx="28" cy="28" r="28" fill="#10131C"/><path d="M24 22l-6 6 6 6M32 22l6 6-6 6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </section>
-<section class="intro"><p>화면을 그리는 일과 그 화면을 움직이게 하는 일을 함께 합니다.<span data-fill="now"></span></p><div class="acts"><a class="btn main" data-link="resume">이력서 보기</a><a class="btn side" href="#work">작업 보기</a></div></section>
-<section id="work"><h2>작업</h2><div id="projects"></div></section>
+<section class="intro"><p>화면을 그리는 일과 그 화면을 움직이게 하는 일을 함께 합니다.<span data-fill="now"></span></p><div class="acts"><a class="btn main" data-link="resume">이력서 보기</a><a class="btn side" href="projects.html">프로젝트 보기</a></div></section>
+<section id="work"><h2>대표 프로젝트</h2><div id="scenes"></div>
+<div class="all"><p>다른 프로젝트도<br>펼쳐보세요.</p><a class="btn main" href="projects.html">전체 프로젝트 보기</a></div></section>
 <div class="lists"><section id="notes"><h2>기록</h2><ul id="notes-list"></ul></section><section id="career"><h2>이력</h2><ul id="career-list"></ul></section></div>
 </main>
 <footer id="contact"><h2>같이 만들 자리가 있다면<br>알려주세요.</h2><div class="reach"><a class="btn inv" data-link="resume">이력서 보기</a><a class="text" data-link="email"></a></div><div class="end"><span data-fill="name"></span><div><a class="text" data-link="github">GitHub</a><a class="text" data-link="linkedin">LinkedIn</a></div></div></footer>
 <div id="toast" role="status"></div>
-<script src="content.js?v=1"></script>
-<script src="common.js?v=1"></script>
+<script src="content.js?v=2"></script>
+<script src="common.js?v=2"></script>
+<script src="plans.js?v=2"></script>
+<script src="plan-scan.js?v=2"></script>
+<script src="showcase.js?v=2"></script>
 <script>
 {
   // 경계선: 화면 어디서든 끌 수 있고, 키보드는 방향키로 움직입니다.

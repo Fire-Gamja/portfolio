@@ -11,15 +11,11 @@
   document.querySelectorAll('[data-link]').forEach(e => {
     const k = e.dataset.link;
     if (s[k] === null) return e.remove();
-    const url = k === 'resume' ? s.resume && '#resume' : k === 'email' && s.email ? 'mailto:' + s.email : s[k];
+    const url = k === 'resume' ? s.resume && (document.getElementById('post') ? '' : './') + '#resume' : k === 'email' && s.email ? 'mailto:' + s.email : s[k];
     e.outerHTML = link(url, k === 'email' ? s.email || '[이메일 주소]' : e.textContent, e.className);
   });
-  document.getElementById('projects').innerHTML = s.projects.map(p => `<article>
-    <div class="shot">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.alt || p.name + ' 화면')}">` : '<span>이미지 자리</span>'}</div>
-    <div class="about"><h3>${esc(p.name)}</h3><p>${esc(p.summary)}</p></div>
-    <div class="did"><dl><div><dt>디자인</dt><dd>${esc(p.design)}</dd></div><div><dt>개발</dt><dd>${esc(p.dev)}</dd></div></dl>
-    <p class="links">${p.site === null ? '' : link(p.site, '사이트 보기', 'text')}${p.code === null ? '' : link(p.code, '코드 보기', 'text')}</p></div>
-  </article>`).join('');
+  // 이력, 기록, 이력서는 홈(index.html)에만 있습니다.
+  if (document.getElementById('post')) {
   document.getElementById('career-list').innerHTML = rows(s.career);
   document.getElementById('notes-list').innerHTML = rows(s.notes);
 
@@ -61,6 +57,7 @@
   };
   addEventListener('hashchange', route);
   route();
+  }
 
   const toast = document.getElementById('toast');
   let timer;

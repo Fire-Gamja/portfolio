@@ -7,19 +7,34 @@ window.site = {
   email: 'dldlswns147@kakao.com',
   github: 'https://github.com/Fire-Gamja',
   linkedin: null,       // 주소가 생기면 'https://...'로 바꾸면 버튼이 나타납니다.
+  // featured: true인 프로젝트는 홈에서 크게 나옵니다. 프로젝트 페이지에는 모두 나옵니다.
+  // demo는 demo 폴더 안의 체험판 이름, color는 장면의 배경색입니다.
   projects: [
-    { name: 'MEDIA ON', summary: '공지 확인, 기자재와 실습실 신청, 조교 문의를 한곳에 모은 앱. 서원대학교 미디어콘텐츠학부를 위해 만든 개인 작업',
+    { id: 'media-on', name: 'MEDIA ON', kind: '개인 프로젝트', when: '2026', featured: true, demo: 'media-on', color: '#182366',
+      summary: '공지, 기자재와 실습실 신청, 조교 문의를 한곳에 모은 서원대학교 미디어콘텐츠학부 앱',
       design: '화면 흐름부터 피그마 화면, 아이콘과 이미지까지 직접 디자인했습니다. 자주 찾는 일은 홈의 신청 현황과 빠른 메뉴로 모았습니다.',
       dev: 'Expo(React Native)와 Supabase로 학생 화면과 관리자 화면, 푸시 알림, 다국어 설정을 구현했습니다.',
-      image: 'images/media-on.jpg', alt: 'MEDIA ON 앱의 로그인 화면과 홈 화면', site: null, code: 'https://github.com/Fire-Gamja/media-on' },
-    { name: '2025 졸업전시 홈페이지', summary: '서원대학교 미디어콘텐츠학부 졸업전시를 소개하는 팀 프로젝트',
+      image: 'images/media-on.webp', alt: 'MEDIA ON 앱의 홈 화면', site: null, code: 'https://github.com/Fire-Gamja/media-on' },
+    { id: 'lottehotel', name: '롯데호텔 리뉴얼', kind: '졸업 작품 · 1인 개발', when: '2025', featured: true, demo: 'lottehotel', color: '#5E4B3D',
+      summary: '호텔 찾기부터 결제까지, 예약 과정을 다시 설계한 앱',
+      design: '기존 앱을 참고해 호텔, 날짜, 인원, 객실, 옵션, 결제가 단계별로 이어지도록 재해석했습니다.',
+      dev: 'React Native(Expo)와 Zustand로 날짜별 최저 요금 달력과 객실 선택, 예약 이어하기, 결제 화면을 구현했습니다. 요금과 결제는 예시로 동작합니다.',
+      image: 'images/lottehotel.webp', alt: '롯데호텔 리뉴얼 앱의 홈 화면', site: null, code: 'https://github.com/Fire-Gamja/lottehotel-app' },
+    { id: 'lyrilo', name: 'Lyrilo', kind: '개인 프로젝트', when: '2026', featured: true, demo: 'lyrilo', color: '#3A1145',
+      summary: '노래를 한 줄씩 따라 부르며 발음을 익히는 외국어 학습 앱',
+      design: '노래방 무대를 주제로, 곡을 고르고 부르고 결과를 확인하는 흐름을 한 손으로 이어가게 구성했습니다.',
+      dev: 'Expo(React Native)로 만들었습니다. 음성 인식으로 부른 가사를 비교해 점수를 보여주고, 자주 틀린 단어는 복습으로 모읍니다. AI 도구를 활용해 개발했습니다.',
+      image: 'images/lyrilo.webp', alt: 'Lyrilo 앱의 노래 고르기 화면', site: null, code: null },
+    { id: 'graduation', name: '2025 졸업전시 홈페이지', kind: '팀 프로젝트', when: '2025', color: '#10131C',
+      summary: '서원대학교 미디어콘텐츠학부 졸업전시를 소개하는 웹사이트',
       design: '갤러리와 방명록 화면을 맡아 휴대폰에서도 보기 좋게 다듬었습니다.',
       dev: 'React로 갤러리와 방명록을 만들고 방명록의 글 불러오기와 남기기를 서버에 연결했습니다.',
       image: 'images/graduation.jpg', alt: '2025 졸업전시 홈페이지의 첫 화면', site: 'https://media.seowon.ac.kr/2025', code: 'https://github.com/limhyeonggeun/2025-media-contents-homepage' },
-    { name: '롯데호텔 앱 재해석', summary: '호텔 찾기부터 결제까지의 예약 과정을 다시 설계해 본 비공식 개인 작업',
-      design: '기존 앱을 참고해 호텔, 날짜, 인원, 객실, 옵션, 결제가 단계별로 이어지도록 재해석했습니다.',
-      dev: 'React Native(Expo)와 Zustand로 날짜별 최저 요금 달력과 객실 선택, 예약 이어하기, 결제 화면을 구현했습니다. 요금과 결제는 예시로 동작합니다.',
-      image: 'images/lottehotel.jpg', alt: '롯데호텔 앱 재해석의 홈 화면과 객실 선택 화면', site: null, code: 'https://github.com/Fire-Gamja/lottehotel-app' }
+    { id: 'next-spot', name: '다음 스팟', kind: '개인 프로젝트', when: '2026', demo: 'next-spot', color: '#2F5D62',
+      summary: '카페를 나온 뒤 걸어갈 만한 다음 한 곳을 골라주는 앱',
+      design: '방금 다녀온 곳, 인원, 기분만 고르면 추천으로 넘어가도록 질문을 줄였습니다.',
+      dev: 'Expo(React Native)로 위치와 방문 기록을 반영한 규칙 기반 추천을 구현했습니다. 지금은 성수, 연남, 서촌의 예시 장소로 동작하며 AI 도구를 활용해 개발했습니다.',
+      image: 'images/next-spot.webp', alt: '다음 스팟 앱의 첫 화면', site: null, code: null }
   ],
   career: [
     { when: '2026.05~현재', title: '서원대학교 미디어콘텐츠학부 실습조교', text: '재직 중', job: true },
@@ -34,17 +49,17 @@ window.site = {
       ['디자인', 'Figma']
     ],
     projects: [
-      { when: '2026.07~2026.08', name: 'MEDIA ON', role: '학부를 위한 앱 · 개인 작업 · 디자인과 개발', tech: 'React Native(Expo), TypeScript, Supabase, Figma',
+      { when: '2026.07~2026.08', name: 'MEDIA ON', role: '학부를 위한 앱 · 개인 프로젝트 · 디자인과 개발', tech: 'React Native(Expo), TypeScript, Supabase, Figma',
         did: ['기자재 대여, 실습실 예약, 조교 문의를 학생용과 관리자용 화면으로 구현',
               'Supabase로 회원 승인, 신청 처리, 실시간 채팅, 푸시 알림을 연결하고 5개 언어 지원',
               '기기마다 달랐던 키보드 처리를 하나로 통일하고, 답변을 기다리던 문의를 실시간 채팅으로 전환'] },
       { when: '2025.10~2025.11', name: '2025 졸업전시회 홈페이지', role: '서원대학교 미디어콘텐츠학부 · 2인', tech: 'React, JavaScript, Supabase',
         did: ['갤러리와 방명록을 맡아 화면을 만들고, 방명록 글 불러오기와 남기기를 서버에 연결',
               '졸업전시회위원장으로 전시 준비를 총괄'] },
-      { when: '2025', name: 'RE:ON 졸업전시회 안내 챗봇', role: '1인 개발', tech: 'React, TypeScript, Tailwind CSS, FastAPI, Ollama(EXAONE), Docker',
+      { when: '2025', name: 'RE:ON 졸업전시회 안내 챗봇', role: '졸업 작품 · 1인 개발', tech: 'React, TypeScript, Tailwind CSS, FastAPI, Ollama(EXAONE), Docker',
         did: ['전시와 학생 정보를 자연어로 물어볼 수 있는 채팅 화면과 서버 구현',
               '답변이 만들어지는 대로 화면에 나타나게 해 기다리는 느낌을 줄임'] },
-      { when: '2025.09', name: '롯데호텔 앱 재해석', role: '비공식 개인 작업 · 1인', tech: 'React Native(Expo), Zustand',
+      { when: '2025.09', name: '롯데호텔 리뉴얼', role: '졸업 작품 · 1인 개발', tech: 'React Native(Expo), Zustand',
         did: ['호텔 선택부터 결제 화면까지의 예약 과정과 예약 이어하기 구현'] }
     ],
     more: [
@@ -64,7 +79,7 @@ window.site = {
   notes: [
     { when: '2026.12', id: 'media-on-feedback', title: '써보게 해야 보이는 것들', text: 'MEDIA ON을 쓴 사람들의 세 마디와 그 뒤에 고친 것',
       body: [
-        "MEDIA ON은 학부의 기자재 대여, 실습실 예약, 조교 문의를 모은 앱입니다. 화면 디자인과 개발을 모두 맡아 만든 뒤 학부 학생과 행정조교에게 써보게 했습니다. 돌아온 말 중 기억에 남는 세 가지와, 그 말을 듣고 고친 것을 적어둡니다.",
+        "MEDIA ON은 학부의 기자재 대여, 실습실 예약, 조교 문의를 모은 앱입니다. 2026년 7월과 8월에 화면 디자인과 개발을 모두 맡아 만든 뒤 학부 학생과 행정조교에게 써보게 했습니다. 돌아온 말 중 기억에 남는 세 가지와, 그 말을 듣고 고친 것을 적어둡니다.",
         {"quote": ["뭐야, 왜 내 키보드는 한쪽으로 쏠려 있어?"]},
         "아이폰과 갤럭시는 키보드가 뜨는 위치가 다릅니다. 같은 갤럭시여도 키보드 위치와 설정이 사람마다 달랐습니다. 제 휴대폰에서 맞춰 둔 화면이 다른 사람의 휴대폰에서는 어긋났습니다.",
         "처음에는 아이폰과 안드로이드에 서로 다른 처리를 했습니다. 이후 두 기기에서 같은 방식으로 키보드 높이를 따라가도록 바꿔, 어느 휴대폰에서든 입력창이 키보드 바로 위에 오게 통일했습니다.",
