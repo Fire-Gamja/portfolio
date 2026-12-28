@@ -38,6 +38,7 @@ window.site = {
   ],
   career: [
     { when: '2026.05~현재', title: '서원대학교 미디어콘텐츠학부 실습조교', text: '재직 중', job: true },
+    { when: '2026.02~2026.05', title: '다이소', text: '직원', job: true },
     { when: '2020~2026', title: '서원대학교 미디어콘텐츠학부', text: '멀티미디어전공, 영상미디어전공 복수전공 졸업' }
   ],
   resume: {
