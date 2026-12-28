@@ -25,7 +25,26 @@
   [...dots.children].forEach((b, i) => b.addEventListener('click', () => go(i)));
   addEventListener('scrollend', stop);
   addEventListener('scroll', () => { if (!moving) mark(); }, { passive: true });
-  addEventListener('resize', mark);
+
+  // 태블릿과 휴대폰은 주소창이 접히고 펴질 때 화면 높이가 바뀝니다. 보고 있던 구역을 화면에 다시 맞춥니다.
+  let cur = 0, touching = false, fit;
+  const keep = () => { if (!moving && !fit) cur = here(); };
+  const refit = () => {
+    clearTimeout(fit);
+    fit = setTimeout(() => {
+      if (touching) return refit();
+      fit = 0;
+      const gap = Math.abs(top(cur) - scrollY);
+      if (!off() && gap > 1 && gap < innerHeight * .5 && pages[cur].offsetHeight <= innerHeight + 8) scrollTo({ top: top(cur), behavior: 'instant' });
+      keep(); mark();
+    }, 160);
+  };
+  addEventListener('scroll', keep, { passive: true });
+  addEventListener('scrollend', keep);
+  addEventListener('touchstart', () => { touching = true; }, { passive: true });
+  ['touchend', 'touchcancel'].forEach(n => addEventListener(n, e => { touching = e.touches.length > 0; }, { passive: true }));
+  addEventListener('resize', refit);
+  window.visualViewport?.addEventListener('resize', () => { if (visualViewport.scale === 1) refit(); });
 
   // 화면보다 긴 구역은 끝까지 읽은 뒤에 넘어갑니다.
   const more = dir => { const r = pages[here()].getBoundingClientRect(); return dir > 0 ? r.bottom > innerHeight + 8 : here() > 0 && r.top < -8; };
