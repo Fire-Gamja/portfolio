@@ -12,11 +12,14 @@ button{background:none;border:0;padding:0;cursor:pointer;text-align:start}
 .main{background:var(--blue);color:#fff}.main:hover{background:var(--ink)}.main:focus-visible{outline-color:var(--ink)}
 .side{box-shadow:inset 0 0 0 2px var(--ink)}.side:hover{background:var(--ink);color:#fff}
 .inv{background:#fff;color:var(--ink)}.inv:hover{background:var(--ink);color:#fff}
-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;padding:14px var(--x)}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;padding:14px var(--x);position:sticky;top:0;z-index:4;background:var(--bar,var(--ground));transition:transform .22s ease-out,background-color .2s,color .2s}
+header.away{transform:translateY(-101%)}header.on{color:#fff}header.on a:hover{color:#fff;text-decoration:underline;text-underline-offset:6px}
+header.float:not(.on){box-shadow:0 1px 0 var(--line)}
 header a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}header a:hover{color:var(--blue)}
 header>a{font-size:19px;font-weight:700}
 nav{display:flex;gap:clamp(16px,2.4vw,32px)}
 
+#top{scroll-margin-top:80px}
 .hero{--at:50%;position:relative;display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize}
 .face{grid-area:1/1;position:relative;min-height:clamp(560px,48.6vw,760px);padding:44px var(--x) 120px;display:flex;flex-direction:column;justify-content:flex-end;background:var(--paper)}
 .big{font-size:clamp(46px,13.2vw,208px);line-height:1.16;font-weight:700;letter-spacing:-.045em;white-space:nowrap}
@@ -90,9 +93,10 @@ h2{font-size:clamp(34px,4.2vw,60px);line-height:1.2;letter-spacing:-.035em}
 #try .shut:focus-visible{outline-color:#fff}
 @media(max-width:760px){
   .scene{height:160vh;height:160svh}
-  .stick{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:16px;padding-block:28px 16px}
+  .stick{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:16px;padding-block:78px 16px}
   .copy h3{font-size:clamp(38px,11.5vw,56px)}.copy .sum{margin-top:10px;font-size:17px}.copy .acts{margin-top:14px}.copy .note{margin-top:10px;font-size:13px}.copy .btn{min-height:48px;padding:0 22px}
   .device{gap:4px}
+  .lists .when{flex-basis:118px}.lists li{gap:12px}
   .all{padding-block:64px}
   .row .head{grid-template-columns:minmax(0,1fr) 28px}.row .head span{grid-row:2;grid-column:1;text-align:start}
   .panel,.panel.wide{grid-template-columns:minmax(0,1fr);padding-bottom:56px}.panel .fit{justify-self:center;--s:.66}
@@ -101,7 +105,7 @@ h2{font-size:clamp(34px,4.2vw,60px);line-height:1.2;letter-spacing:-.035em}
   #try .fit{flex:1;width:100%;height:auto}#try .phone{position:absolute;inset:0;width:100%;height:100%;padding:0;transform:none;border-radius:0;box-shadow:none}#try .screen{width:100%;height:100%;border-radius:0}
 }
 @media(max-height:560px) and (min-width:761px){.copy h3{font-size:44px}}
-@media(prefers-reduced-motion:reduce){.scene{height:auto}.stick{position:relative}}
+@media(prefers-reduced-motion:reduce){header{transition:none}.scene{height:auto}.stick{position:relative}}
 .lists{background:var(--paper);padding:112px var(--x);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:72px 64px}
 .lists ul{margin-top:36px}
 li{display:flex;gap:24px;padding:22px 0;border-top:1px solid var(--line)}

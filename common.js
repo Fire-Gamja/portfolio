@@ -69,4 +69,25 @@
     clearTimeout(timer);
     timer = setTimeout(() => toast.classList.remove('on'), 2600);
   });
+
+  // 상단바: 내리면 숨고 올리면 나타납니다. 색은 바 아래에 있는 장면을 따라갑니다.
+  const bar = document.querySelector('header');
+  let last = scrollY, wait;
+  const paint = () => {
+    wait = null;
+    const y = Math.max(0, scrollY), gap = y - last;
+    if (y <= bar.offsetHeight) bar.classList.remove('away');
+    else if (Math.abs(gap) >= 6) bar.classList.toggle('away', gap > 0);
+    if (Math.abs(gap) >= 6 || y === 0) last = y;
+    const under = [...document.querySelectorAll('.scene,.row.open,footer')].find(e => { const r = e.getBoundingClientRect(); return r.height && r.top <= 36 && r.bottom > 36; });
+    bar.classList.toggle('on', !!under);
+    bar.classList.toggle('float', y > 0);
+    bar.style.setProperty('--bar', !under ? '' : under.matches('footer') ? 'var(--blue)' : under.style.getPropertyValue('--c'));
+  };
+  const ask = () => { wait ??= requestAnimationFrame(paint); };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+  document.addEventListener('barskip', () => { last = Math.max(0, scrollY); ask(); });  // 코드가 스크롤을 맞춘 경우는 세지 않습니다.
+  bar.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) bar.classList.remove('away'); });
+  ask();
 }

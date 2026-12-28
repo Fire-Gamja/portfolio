@@ -89,9 +89,10 @@
       scrollBy({ top: row.getBoundingClientRect().top - top, behavior: 'instant' });
       requestAnimationFrame(() => rows.querySelectorAll('.snap').forEach(o => o.classList.remove('snap')));
       toggle(row, true);
+      document.dispatchEvent(new Event('barskip'));
     };
     [...rows.children].forEach((row, i) => {
-      row.querySelector('.head').addEventListener('click', () => row.classList.contains('open') ? toggle(row, false) : only(row));
+      row.querySelector('.head').addEventListener('click', () => { if (!row.classList.contains('open')) return only(row); toggle(row, false); document.dispatchEvent(new Event('barskip')); });
       row.querySelectorAll('.play,.go').forEach(b => b.addEventListener('click', () => open(list[i])));
     });
     const go = () => { const row = document.getElementById(location.hash.slice(1)); if (row?.classList.contains('row')) { only(row); row.scrollIntoView({ behavior: 'instant' }); } };
