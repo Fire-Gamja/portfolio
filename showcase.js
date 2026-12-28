@@ -8,6 +8,7 @@
   const ext = (url, label) => url ? `<a class="text" href="${esc(url)}">${label}</a>` : '';
   const frame = p => `<iframe src="demo/${p.demo}/" title="${esc(p.name)} 체험판" allow="autoplay; microphone"></iframe>`;
   const phone = (p, inner) => `<div class="fit"><div class="phone"><div class="screen">${inner}</div></div></div>`;
+  const note = p => p.note ? `<p class="note">${esc(p.note)}</p>` : '';
   const pic = p => `<img src="${esc(p.image)}" alt="${esc(p.alt)}" loading="lazy">`;
 
   // 체험판 창
@@ -31,7 +32,7 @@
     const picks = list.filter(p => p.featured);
     scenes.innerHTML = picks.map(p => `<section class="scene" style="--c:${p.color}" aria-label="${esc(p.name)}"><div class="stick">
       <div class="copy"><p class="kind">${esc(p.kind)}</p><h3>${esc(p.name)}</h3><p class="sum">${esc(p.summary)}</p>
-        <div class="acts"><button type="button" class="btn inv go">직접 써보기</button><a class="text" href="projects.html#${p.id}">자세히 보기</a></div></div>
+        <div class="acts"><button type="button" class="btn inv go">직접 써보기</button><a class="text" href="projects.html#${p.id}">자세히 보기</a></div>${note(p)}</div>
       <div class="device">${phone(p, `${pic(p)}<button type="button" class="play" aria-label="${esc(p.name)} 직접 써보기"></button>`)}</div>
     </div></section>`).join('');
 
@@ -78,7 +79,7 @@
       <div class="more" id="more-${p.id}"><div><div class="panel${p.demo ? '' : ' wide'}">
         ${p.demo ? phone(p, `${pic(p)}<button type="button" class="play" aria-label="${esc(p.name)} 직접 써보기"></button>`) : `<img class="web" src="${esc(p.image)}" alt="${esc(p.alt)}" loading="lazy">`}
         <div><p class="sum">${esc(p.summary)}</p><dl><div><dt>디자인</dt><dd>${esc(p.design)}</dd></div><div><dt>개발</dt><dd>${esc(p.dev)}</dd></div></dl>
-        <div class="acts">${p.demo ? '<button type="button" class="btn inv go">직접 써보기</button>' : ''}${ext(p.site, '사이트 보기')}${ext(p.code, '코드 보기')}</div></div>
+        <div class="acts">${p.demo ? '<button type="button" class="btn inv go">직접 써보기</button>' : ''}${ext(p.site, '사이트 보기')}${ext(p.code, '코드 보기')}</div>${note(p)}</div>
       </div></div></div></section>`).join('');
     const toggle = (row, on) => { row.classList.toggle('open', on); row.querySelector('.head').setAttribute('aria-expanded', on); };
     const peek = document.createElement('div');

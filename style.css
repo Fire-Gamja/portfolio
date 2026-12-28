@@ -54,6 +54,7 @@ h2{font-size:clamp(34px,4.2vw,60px);line-height:1.2;letter-spacing:-.035em}
 .play{cursor:pointer;background:transparent}
 .play:focus-visible{outline:4px solid #fff;outline-offset:-10px;border-radius:44px}
 .live .play{display:none!important}
+.note{font-size:14px;line-height:1.5;margin-top:18px}
 .all{padding:96px var(--x);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px 64px}
 .all p{font-size:clamp(24px,3vw,40px);line-height:1.35;font-weight:700;letter-spacing:-.025em}
 
@@ -91,7 +92,7 @@ h2{font-size:clamp(34px,4.2vw,60px);line-height:1.2;letter-spacing:-.035em}
 @media(max-width:760px){
   .scene{height:160vh;height:160svh}
   .stick{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:16px;padding-block:28px 16px}
-  .copy h3{font-size:clamp(38px,11.5vw,56px)}.copy .sum{margin-top:10px;font-size:17px}.copy .acts{margin-top:14px}.copy .btn{min-height:48px;padding:0 22px}
+  .copy h3{font-size:clamp(38px,11.5vw,56px)}.copy .sum{margin-top:10px;font-size:17px}.copy .acts{margin-top:14px}.copy .note{margin-top:10px;font-size:13px}.copy .btn{min-height:48px;padding:0 22px}
   .device{gap:4px}
   .all{padding-block:64px}
   .row .head{grid-template-columns:minmax(0,1fr) 28px}.row .head span{grid-row:2;grid-column:1;text-align:start}
