@@ -81,26 +81,20 @@
         <div><p class="sum">${esc(p.summary)}</p><dl><div><dt>디자인</dt><dd>${esc(p.design)}</dd></div><div><dt>개발</dt><dd>${esc(p.dev)}</dd></div></dl>
         <div class="acts">${p.demo ? '<button type="button" class="btn inv go">직접 써보기</button>' : ''}${ext(p.site, '사이트 보기')}${ext(p.code, '코드 보기')}</div>${note(p)}</div>
       </div></div></div></section>`).join('');
+    // 한 번에 하나만 열립니다. 위쪽 프로젝트가 닫혀도 누른 제목은 제자리에 있습니다.
     const toggle = (row, on) => { row.classList.toggle('open', on); row.querySelector('.head').setAttribute('aria-expanded', on); };
-    const peek = document.createElement('div');
-    peek.id = 'peek'; peek.setAttribute('aria-hidden', 'true'); document.body.append(peek);
-    let tx = 0, ty = 0, x = 0, y = 0, run;
-    const glide = () => { const dx = tx - x; x += dx * .16; y += (ty - y) * .16; peek.style.transform = `translate(${x}px,${y}px) rotate(${Math.max(-14, Math.min(14, dx * .12))}deg)`; run = peek.classList.contains('on') || Math.abs(dx) > 1 ? requestAnimationFrame(glide) : null; };
+    const only = row => {
+      const top = row.getBoundingClientRect().top;
+      for (const other of rows.querySelectorAll('.open')) if (other !== row) { other.classList.add('snap'); toggle(other, false); }
+      scrollBy({ top: row.getBoundingClientRect().top - top, behavior: 'instant' });
+      requestAnimationFrame(() => rows.querySelectorAll('.snap').forEach(o => o.classList.remove('snap')));
+      toggle(row, true);
+    };
     [...rows.children].forEach((row, i) => {
-      const p = list[i], head = row.querySelector('.head');
-      head.addEventListener('click', () => { const on = !row.classList.contains('open'); toggle(row, on); peek.classList.remove('on'); });
-      row.querySelectorAll('.play,.go').forEach(b => b.addEventListener('click', () => open(p)));
-      head.addEventListener('pointermove', e => {
-        if (e.pointerType !== 'mouse' || calm.matches || row.classList.contains('open')) return;
-        if (peek.dataset.id !== p.id) { peek.dataset.id = p.id; peek.className = p.demo ? '' : 'web'; peek.innerHTML = `<img src="${esc(p.image)}" alt="">`; }
-        const w = p.demo ? 210 : 340, h = p.demo ? 300 : 213;
-        tx = Math.min(innerWidth - w - 16, e.clientX + 36); ty = Math.max(12, Math.min(innerHeight - h - 12, e.clientY - h / 2));
-        if (!peek.classList.contains('on')) { x = tx; y = ty; peek.classList.add('on'); }
-        run ??= requestAnimationFrame(glide);
-      });
-      head.addEventListener('pointerleave', () => peek.classList.remove('on'));
+      row.querySelector('.head').addEventListener('click', () => row.classList.contains('open') ? toggle(row, false) : only(row));
+      row.querySelectorAll('.play,.go').forEach(b => b.addEventListener('click', () => open(list[i])));
     });
-    const go = () => { const row = document.getElementById(location.hash.slice(1)); if (row?.classList.contains('row')) { toggle(row, true); row.scrollIntoView({ behavior: 'instant' }); } };
+    const go = () => { const row = document.getElementById(location.hash.slice(1)); if (row?.classList.contains('row')) { only(row); row.scrollIntoView({ behavior: 'instant' }); } };
     addEventListener('hashchange', go);
     go();
   }
