@@ -19,10 +19,12 @@ header a{display:inline-flex;align-items:center;min-height:44px;text-decoration:
 header>a{font-size:19px;font-weight:700}
 nav{display:flex;gap:clamp(16px,2.4vw,32px)}
 
+/* 첫 화면: 큰 글자, 소개글, 버튼이 화면 높이 안에 함께 들어옵니다. 상단바는 72px입니다. */
+.first{display:flex;flex-direction:column;min-height:calc(100vh - 72px);min-height:calc(100svh - 72px)}.first .hero{flex:1 0 auto}
 #top{scroll-margin-top:80px}
 .hero{--at:50%;position:relative;display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize}
-.face{grid-area:1/1;position:relative;min-height:clamp(560px,48.6vw,760px);padding:44px var(--x) 120px;display:flex;flex-direction:column;justify-content:flex-end;background:var(--paper)}
-.big{font-size:clamp(46px,13.2vw,208px);line-height:1.16;font-weight:700;letter-spacing:-.045em;white-space:nowrap}
+.face{grid-area:1/1;position:relative;min-height:380px;padding:44px var(--x) 120px;display:flex;flex-direction:column;justify-content:flex-end;background:var(--paper)}
+.big{font-size:max(46px,min(13.2vw,max(208px,10.8vw),(100vh - 384px)/2.32));line-height:1.16;font-weight:700;letter-spacing:-.045em;white-space:nowrap}
 .code{background:var(--blue);color:#fff;clip-path:inset(0 0 0 var(--at))}
 .code .big{color:transparent;-webkit-text-stroke:clamp(1px,.14vw,2px) #fff}
 .code .big span{display:block;width:max-content;outline:1px dashed var(--guide)}
@@ -32,7 +34,7 @@ pre{position:absolute;top:44px;right:var(--x);margin:0;font:14px/1.7 'IBM Plex M
 .hero input{position:absolute;left:0;bottom:36px;width:100%;height:56px;margin:0;opacity:0;cursor:ew-resize}
 .hero input:focus-visible+svg{outline:3px solid var(--ink);outline-offset:4px;border-radius:50%}
 
-.intro{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px 64px;padding:56px var(--x)}
+.intro{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 64px;padding:36px var(--x)}
 .intro>p{flex:1 1 320px;max-width:36em;font-size:clamp(18px,1.5vw,21px)}
 .intro>p span{display:block}
 .acts{display:flex;flex-wrap:wrap;gap:12px}
@@ -149,7 +151,7 @@ footer h2{font-size:clamp(36px,6.4vw,92px)}
 .end{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px;margin-top:72px}.end div{display:flex;gap:24px}.end .text{font-weight:400}
 #toast{position:fixed;left:50%;bottom:24px;translate:-50% 20px;opacity:0;visibility:hidden;background:var(--ink);color:#fff;padding:14px 20px;width:max-content;max-width:calc(100vw - 32px);box-shadow:0 0 0 2px #fff;transition:.2s}
 #toast.on{opacity:1;visibility:visible;translate:-50% 0}
-@media(max-width:760px){.face{min-height:560px;padding-bottom:112px}pre{top:28px;font-size:13px}.lists{grid-template-columns:minmax(0,1fr)}.intro{padding-block:40px}.lists,footer{padding-top:72px}.lists{padding-bottom:72px}.long{display:none}.when{flex-basis:80px}}
+@media(max-width:760px){.face{min-height:360px;padding-bottom:108px}pre{top:28px;font-size:13px}.lists{grid-template-columns:minmax(0,1fr)}.intro{padding-block:24px}.lists,footer{padding-top:72px}.lists{padding-bottom:72px}.long{display:none}.when{flex-basis:80px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 body.reading>:not(header,footer,#post,#toast){display:none}
 body.reading main>:not(#post,footer){display:none}
