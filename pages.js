@@ -1,7 +1,7 @@
 // 홈을 한 화면씩 넘깁니다. 터치는 CSS 스크롤 맞춤이, 마우스 휠과 키보드는 이 파일이 맡습니다.
 {
   const pages = [...document.querySelectorAll('.first,#desk,.lists,footer')];
-  const names = ['처음', '프로젝트', '기록과 이력', '연락'];
+  const names = ['처음', '프로젝트', '이력과 활동', '연락'];
   const calm = matchMedia('(prefers-reduced-motion: reduce)'), wide = matchMedia('(min-width:761px)');
   const top = i => i ? Math.round(pages[i].getBoundingClientRect().top + scrollY) : 0;
   const here = () => pages.reduce((b, _, i) => Math.abs(top(i) - scrollY) < Math.abs(top(b) - scrollY) ? i : b, 0);
@@ -32,7 +32,7 @@
 
   addEventListener('wheel', e => {
     if (off() || !wide.matches || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.deltaY) return;
-    const win = e.target.closest?.('.win');
+    const win = e.target.closest?.('.win,.emu');
     if (win) { const box = e.target.closest('.info'); if (!box || box.scrollHeight <= box.clientHeight + 1) e.preventDefault(); return; }
     const dir = Math.sign(e.deltaY), now = performance.now(), gap = now - last, d = Math.abs(e.deltaY), grew = d > size * 1.6 && d > 30;
     last = now; size = d;
@@ -45,7 +45,7 @@
   }, { passive: false });
 
   addEventListener('keydown', e => {
-    if (off() || e.altKey || e.ctrlKey || e.metaKey || e.target.closest?.('input,textarea,.win')) return;
+    if (off() || e.altKey || e.ctrlKey || e.metaKey || e.target.closest?.('input,textarea,.win,.emu')) return;
     const press = e.target.closest?.('button,a');
     const dir = e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey && !press) ? 1 : e.key === 'ArrowUp' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey && !press) ? -1 : 0;
     if (!dir || (!moving && more(dir))) return;

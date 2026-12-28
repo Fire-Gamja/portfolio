@@ -1,27 +1,28 @@
 // content.js의 내용을 화면에 채웁니다.
 {
-  const s = window.site;
+  const s = window.site, home = document.body.classList.contains('home');
   const esc = v => String(v).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   const link = (url, label, cls = '') => url
     ? `<a class="${cls}" href="${esc(url)}">${esc(label)}</a>`
     : `<button type="button" class="${cls}" data-empty="${esc(label)}">${esc(label)}</button>`;
-  const rows = list => list.map(r => `<li><span class="when">${esc(r.when)}</span><div><h3>${r.id ? link('#' + r.id, r.title, 'text') : 'url' in r ? link(r.url, r.title, 'text') : esc(r.title)}</h3><p>${esc(r.text)}</p></div></li>`).join('');
+  const rows = list => list.map(r => `<li><span class="when">${esc(r.when)}</span><div><h3>${r.id ? link('#' + r.id, r.title, 'text') : 'url' in r ? link(r.url, r.title, 'text') : esc(r.title)}</h3>${r.text ? `<p>${esc(r.text)}</p>` : ''}</div></li>`).join('');
 
   document.querySelectorAll('[data-fill]').forEach(e => { e.textContent = s[e.dataset.fill]; });
   document.querySelectorAll('[data-link]').forEach(e => {
     const k = e.dataset.link;
     if (s[k] === null) return e.remove();
-    const url = k === 'resume' ? s.resume && (document.getElementById('post') ? '' : './') + '#resume' : k === 'email' && s.email ? 'mailto:' + s.email : s[k];
+    const url = k === 'resume' ? s.resume && (home ? '' : './') + '#resume' : k === 'email' && s.email ? 'mailto:' + s.email : s[k];
     e.outerHTML = link(url, k === 'email' ? s.email || '[이메일 주소]' : e.textContent, e.className);
   });
-  // 이력, 기록, 이력서는 홈(index.html)에만 있습니다.
+  // 이력, 활동, 수상, 자격, 이력서는 홈에, 기록은 notes.html에 있습니다.
+  const old = location.hash.slice(1);
+  if (home && old && (old === 'notes' || s.notes.some(n => n.id === old))) location.replace('notes.html' + (old === 'notes' ? '' : '#' + old));
+  if (!s.notes.length) document.querySelector('nav a[href="notes.html"]')?.remove();
   if (document.getElementById('post')) {
-  document.getElementById('career-list').innerHTML = rows(s.career);
-  document.getElementById('notes-list').innerHTML = rows(s.notes);
-
-  for (const k of ['career', 'notes']) if (!s[k].length) {
-    document.getElementById(k).hidden = true;
-    document.querySelector(`nav a[href="#${k}"]`).hidden = true;
+  const lists = home ? { career: s.career, acts: (s.resume?.more.find(m => m[0] === '활동')?.[1] || []).map(([when, title]) => ({ when, title })), awards: s.awards, certs: s.certs } : { notes: s.notes };
+  for (const [k, list] of Object.entries(lists)) {
+    document.getElementById(k + '-list').innerHTML = rows(list);
+    if (home) document.getElementById(k).hidden = !list.length;
   }
 
   // 주소 끝이 #글id 이면 그 글을 보여줍니다.
@@ -41,13 +42,13 @@
   };
   const route = () => {
     const id = location.hash.slice(1);
-    const n = id === 'resume' && s.resume ? { title: '이력서', cv: 1 } : s.notes.find(n => n.id && n.id === id);
+    const n = home ? id === 'resume' && s.resume && { title: '이력서', cv: 1 } : s.notes.find(n => n.id && n.id === id);
     const was = !post.hidden;
     post.hidden = !n;
     document.body.classList.toggle('reading', !!n);
     document.title = n ? `${n.title} | ${s.name}` : title;
     if (n) {
-      post.innerHTML = n.cv ? cv(s.resume) : `<p class="when">${esc(n.when)}</p><h1 tabindex="-1">${esc(n.title)}</h1>${n.body.map(block).join('')}<p><a class="text" href="#notes">기록으로 돌아가기</a></p>`;
+      post.innerHTML = n.cv ? cv(s.resume) : `<p class="when">${esc(n.when)}</p><h1 tabindex="-1">${esc(n.title)}</h1>${n.body.map(block).join('')}<p><a class="text" href="#top">기록으로 돌아가기</a></p>`;
       scrollTo({ top: 0, behavior: 'instant' });
       post.querySelector('h1').focus({ preventScroll: true });
     } else if (was) {
@@ -80,9 +81,10 @@
     else if (Math.abs(gap) >= 6) bar.classList.toggle('away', gap > 0);
     if (Math.abs(gap) >= 6 || y === 0) last = y;
     const under = [...document.querySelectorAll('#desk,.row.open,footer')].find(e => { const r = e.getBoundingClientRect(); return r.height && r.top <= 36 && r.bottom > 36; });
-    bar.classList.toggle('on', !!under);
+    const light = under?.id === 'desk' && !under.classList.contains('off');
+    bar.classList.toggle('on', !!under && !light);
     bar.classList.toggle('float', y > 0);
-    bar.style.setProperty('--bar', !under ? '' : under.matches('footer') ? 'var(--blue)' : under.id === 'desk' ? '#0B1440' : under.style.getPropertyValue('--c'));
+    bar.style.setProperty('--bar', !under ? '' : under.matches('footer') ? 'var(--blue)' : under.id === 'desk' ? (light ? '#E3EBFF' : '#0A0C12') : under.style.getPropertyValue('--c'));
   };
   const ask = () => { wait ??= requestAnimationFrame(paint); };
   addEventListener('scroll', ask, { passive: true });

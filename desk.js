@@ -1,4 +1,4 @@
-// 홈의 프로젝트 바탕: 컴퓨터에서는 부채꼴 카드, 휴대폰에서는 앱 아이콘입니다.
+// 홈의 프로젝트 바탕: 컴퓨터에서는 아래에 한 줄로 놓인 카드, 휴대폰에서는 앱 아이콘입니다.
 // 누르면 설명이 지니처럼 빨려 나오고, 닫으면 다시 빨려 들어갑니다.
 {
   const desk = document.getElementById('desk');
@@ -9,7 +9,7 @@
   const unit = v => Math.max(0, Math.min(1, v));
   const smooth = t => t * t * (3 - 2 * t);
 
-  // 바탕화면의 바로가기. 컴퓨터에서는 오른쪽 아이콘, 휴대폰에서는 아래 독이 됩니다.
+  // 바탕화면의 바로가기. 컴퓨터에서는 오른쪽에 전체 목록만, 휴대폰에서는 아래 독에 모두 보입니다.
   const draw = (color, inner) => `<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="${color}"/>${inner}</svg>`;
   const links = [
     ['projects.html', '전체 목록', draw('#FFC24B', '<path d="M13 21a4 4 0 0 1 4-4h9l5 5h16a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4Z" fill="#10131C"/><path d="M13 29h38" stroke="#FFC24B" stroke-width="2.5"/>')],
@@ -22,11 +22,11 @@
   const card = (p, i) => `<button type="button" class="card" style="--i:${i};--c:${p.color}" aria-haspopup="dialog"><b>${esc(p.name)}</b><img src="${esc(p.image)}" alt="" draggable="false"><i><img src="${esc(p.icon)}" alt="" draggable="false"></i></button>`;
   desk.innerHTML = `<div class="menu"><b>${esc(window.site.name)}</b><time></time></div>
     <nav class="links" aria-label="바로가기">${links.map(([url, name, icon]) => `<a href="${esc(url)}">${icon}<span>${name}</span></a>`).join('')}</nav>
-    <div class="say"><h2>프로젝트</h2><p><span class="pc">카드를</span><span class="mo">앱을</span> 누르면 설명이 나옵니다.</p></div>
-    <div class="hand">${years.map(y => `<div class="group" role="group" aria-label="${esc(y)}"><div class="tile">${list.map((p, i) => p.when === y ? card(p, i) : '').join('')}</div><b class="year">${esc(y)}</b></div>`).join('')}</div>
-    <div class="win" role="dialog" aria-label="프로젝트"></div><canvas aria-hidden="true"></canvas>
+    <h2 class="unseen">프로젝트</h2>
+    <div class="hand" style="--n:${list.length}">${years.map(y => `<div class="group" role="group" aria-label="${esc(y)}"><div class="tile">${list.map((p, i) => p.when === y ? card(p, i) : '').join('')}</div><b class="year">${esc(y)}</b></div>`).join('')}</div>
+    <div class="win" role="dialog" aria-label="프로젝트"></div><div class="emu" role="dialog" aria-label="앱"></div><canvas aria-hidden="true"></canvas>
     <div class="boot"><button type="button" class="power" aria-label="프로젝트 켜기"><svg width="46" height="46" viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M23 6v16M13.4 12.2a15 15 0 1 0 19.2 0"/></svg></button><p>눌러서 프로젝트 켜기</p><a class="text" href="projects.html">목록으로 보기</a><div class="line"></div></div>`;
-  const hand = desk.querySelector('.hand'), cards = [...hand.querySelectorAll('.card')].sort((a, b) => a.style.getPropertyValue('--i') - b.style.getPropertyValue('--i')), win = desk.querySelector('.win'), canvas = desk.querySelector('canvas');
+  const hand = desk.querySelector('.hand'), cards = [...hand.querySelectorAll('.card')].sort((a, b) => a.style.getPropertyValue('--i') - b.style.getPropertyValue('--i')), win = desk.querySelector('.win'), emu = desk.querySelector('.emu'), canvas = desk.querySelector('canvas');
   const pen = canvas.getContext('2d');
   let now = -1, busy = false;
 
@@ -36,25 +36,42 @@
 
   const fill = p => {
     win.setAttribute('aria-label', p.name);
-    win.classList.toggle('wide', !p.demo);
-    win.classList.remove('app');
+    move(win, 0, 0);
     win.innerHTML = `<div class="top"><b>${esc(p.name)}</b><button type="button" class="shut">닫기</button></div>
       <div class="body"><div class="info"><div class="words"><p class="kind">${esc(p.kind)}, ${esc(p.when)}</p><h3>${esc(p.name)}</h3><p class="sum">${esc(p.summary)}</p></div>
         <div class="shot" style="background:${p.color}">${p.demo ? phone(p, pic(p)) : `<img class="web" src="${esc(p.image)}" alt="${esc(p.alt)}">`}</div>
         <dl class="words"><div><dt>디자인</dt><dd>${esc(p.design)}</dd></div><div><dt>개발</dt><dd>${esc(p.dev)}</dd></div></dl>${p.note ? `<div class="words">${note(p)}</div>` : ''}
-        <div class="acts words">${p.demo ? '<button type="button" class="btn main go">직접 써보기</button>' : ''}${ext(p.site, '사이트 보기')}${ext(p.code, '코드 보기')}</div></div>
-        ${p.demo ? '<div class="emu"></div>' : ''}</div>`;
+        <div class="acts words">${p.demo ? '<button type="button" class="btn main go">직접 써보기</button>' : ''}${ext(p.site, '사이트 보기')}${ext(p.code, '코드 보기')}</div></div></div>`;
     win.querySelector('.shut').addEventListener('click', () => shut());
-    win.querySelector('.go')?.addEventListener('click', () => small.matches ? tryOut(p) : win.classList.contains('app') ? rest() : play(p));
-    size();
+    win.querySelector('.go')?.addEventListener('click', () => small.matches ? tryOut(p) : desk.classList.contains('app') ? rest() : play(p));
   };
-  // 설명과 앱의 비율은 7:3입니다. 앱이 너무 작아지지 않게 300px보다 좁히지 않습니다.
+  // 창 옮기기: 위쪽 막대를 잡고 끌면 움직입니다. (컴퓨터만)
+  const move = (e, x, y) => { e.at = [x, y]; e.style.setProperty('--dx', x + 'px'); e.style.setProperty('--dy', y + 'px'); };
+  const front = e => { win.style.zIndex = e === win ? 2 : 1; emu.style.zIndex = e === emu ? 2 : 1; };
+  [win, emu].forEach(e => {
+    let grab = null;
+    e.addEventListener('pointerdown', a => {
+      front(e);
+      if (small.matches || busy || a.button || !a.target.closest('.top') || a.target.closest('button')) return;
+      const r = box(e);
+      grab = { x: a.clientX, y: a.clientY, at: e.at, l: 120 - r.x - r.w, r: desk.clientWidth - 120 - r.x, t: 36 - r.y, b: desk.clientHeight - 100 - r.y };
+      e.setPointerCapture(a.pointerId); e.classList.add('drag');
+    });
+    e.addEventListener('pointermove', a => {
+      if (grab) move(e, grab.at[0] + Math.max(grab.l, Math.min(grab.r, a.clientX - grab.x)), grab.at[1] + Math.max(grab.t, Math.min(grab.b, a.clientY - grab.y)));
+    });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => e.addEventListener(n, () => { grab = null; e.classList.remove('drag'); }));
+  });
+  // 두 창을 나란히 놓습니다. 설명 창은 크기 그대로 옆으로만 비켜 줍니다.
   const size = () => {
-    const e = win.querySelector('.emu');
-    if (!e) return;
-    const wide = Math.max(300, win.clientWidth * .3), tall = win.querySelector('.body').clientHeight;
-    win.style.setProperty('--e', wide + 'px');
-    e.style.setProperty('--s', Math.max(.3, Math.min(1, (wide - 36) / 406, (tall - 32) / 860)).toFixed(4));
+    if (!desk.classList.contains('app')) return;
+    const W = desk.clientWidth, top = win.offsetTop, tall = desk.clientHeight - top - (desk.clientHeight < 760 ? 16 : 76);
+    const s = Math.min(1, (tall - 54) / 860), w = 406 * s, gap = 24, edge = 24;
+    emu.style.setProperty('--s', s.toFixed(4));
+    const left = Math.max(edge, (W - win.offsetWidth - gap - w) / 2);
+    move(win, left - (W - win.offsetWidth) / 2, 0);
+    emu.style.left = Math.min(left + win.offsetWidth + gap, W - w - edge) + 'px';
+    move(emu, 0, 0);
   };
 
   // 창의 모습을 그림 한 장으로 옮겨 그립니다.
@@ -104,23 +121,27 @@
   });
   const wipe = () => { canvas.style.display = 'none'; canvas.width = canvas.height = 1; };
 
-  // 직접 써보기: 설명 옆에 앱이 열립니다.
+  // 직접 써보기: 설명 창은 그대로 두고, 앱이 담긴 새 창을 하나 더 띄웁니다.
   const play = p => {
-    const e = win.querySelector('.emu');
-    e.innerHTML = phone(p, pic(p) + frame(p));
+    emu.setAttribute('aria-label', p.name + ' 앱');
+    emu.innerHTML = `<div class="top"><b>${esc(p.name)}</b><button type="button" class="shut">닫기</button></div>${phone(p, pic(p) + frame(p))}`;
+    emu.querySelector('.shut').addEventListener('click', () => { rest(); win.querySelector('.go').focus({ preventScroll: true, focusVisible: false }); });
     win.querySelector('.go').textContent = '앱 닫기';
-    win.classList.add('app');
-    const f = e.querySelector('iframe');
+    desk.classList.add('app');
+    size(); front(emu);
+    const f = emu.querySelector('iframe');
     f.style.opacity = 0;
     f.onload = () => {
       setTimeout(() => { f.style.opacity = 1; }, 900);
-      try { f.contentWindow.addEventListener('keydown', k => { if (k.key === 'Escape') shut(); }); } catch {}
+      try { f.contentWindow.addEventListener('keydown', k => { if (k.key === 'Escape') rest(); }); } catch {}
     };
   };
-  const rest = () => {
-    win.classList.remove('app');
-    win.querySelector('iframe')?.remove();
+  // stay: 설명 창까지 닫는 중이면 창을 가운데로 되돌리지 않습니다.
+  const rest = stay => {
+    desk.classList.remove('app');
+    emu.innerHTML = '';
     win.querySelector('.go').textContent = '직접 써보기';
+    if (stay !== true) move(win, 0, 0);
   };
 
   const show = async i => {
@@ -143,12 +164,12 @@
     win.querySelector('.shut').focus({ preventScroll: true, focusVisible: false });
   };
 
-  // next: 바로 다른 카드를 열 때는 카드가 부채꼴로 돌아가지 않고 기다립니다.
+  // next: 바로 다른 카드를 열 때는 바탕이 닫힌 상태로 돌아가지 않습니다.
   const shut = async (next, quick) => {
     if (busy || now < 0) return;
     busy = true;
     const i = now, card = cards[i];
-    if (win.classList.contains('app')) { win.classList.add('snap'); rest(); }
+    if (desk.classList.contains('app')) rest(true);
     if (!calm.matches && !quick) {
       const shot = await shoot();
       const to = spot(card);
@@ -158,7 +179,6 @@
     }
     win.classList.remove('shown');
     wipe();
-    win.classList.remove('snap');
     card.classList.remove('out');
     now = -1; busy = false;
     if (next !== true) { desk.classList.remove('open'); if (!quick) card.focus({ preventScroll: true, focusVisible: false }); }
@@ -167,8 +187,8 @@
 
   addEventListener('resize', size);
   cards.forEach((c, i) => c.addEventListener('click', () => show(i)));
-  desk.addEventListener('click', e => { if (!e.target.closest('.win,.card,a,button')) shut(); });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && !document.querySelector('dialog[open]')) shut(); });
+  desk.addEventListener('click', e => { if (!e.target.closest('.win,.emu,.card,a,button')) shut(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !document.querySelector('dialog[open]')) desk.classList.contains('app') ? rest() : shut(); });
   new IntersectionObserver(([e]) => { if (!e.isIntersecting) shut(false, true); }).observe(desk);
 
   // 컴퓨터에서는 카드를 목록 순서대로, 휴대폰에서는 연도 묶음 안에 둡니다. (키보드 이동 순서도 보이는 순서와 같아집니다)
@@ -184,7 +204,7 @@
   tick(); setInterval(tick, 10000);
 
   // 전원: 처음에는 꺼져 있고, 한 번 켜면 이 방문 동안 켜져 있습니다.
-  const boot = desk.querySelector('.boot'), inside = [...desk.querySelectorAll('.menu,.links,.say'), hand];
+  const boot = desk.querySelector('.boot'), inside = [...desk.querySelectorAll('.menu,.links'), hand];
   let lit = false;
   try { lit = sessionStorage.desk === 'on'; } catch {}
   if (lit) boot.remove();
