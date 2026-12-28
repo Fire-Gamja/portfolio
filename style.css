@@ -27,7 +27,7 @@ nav{display:flex;gap:clamp(16px,2.4vw,32px)}
 .big{font-size:max(46px,min(13.2vw,max(208px,10.8vw),(100vh - 384px)/2.32));line-height:1.16;font-weight:700;letter-spacing:-.045em;white-space:nowrap}
 .code{background:var(--blue);color:#fff;clip-path:inset(0 0 0 var(--at))}
 .code .big{color:transparent;-webkit-text-stroke:clamp(1px,.14vw,2px) #fff}
-.code .big span{display:block;width:max-content;outline:1px dashed var(--guide)}
+.code .big span{display:block;width:max-content;padding-right:.13em;outline:1px dashed var(--guide)}
 pre{position:absolute;top:44px;right:var(--x);margin:0;font:14px/1.7 'IBM Plex Mono','IBM Plex Sans KR',monospace}
 .bar{position:absolute;inset:0 auto 0 var(--at);width:2px;margin-left:-1px;background:var(--ink)}
 .hero svg{position:absolute;left:var(--at);bottom:36px;margin-left:-28px;pointer-events:none}
