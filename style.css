@@ -168,3 +168,34 @@ body.reading main>:not(#post,footer){display:none}
 @media print{@page{size:A4;margin:11mm 15mm 9mm}body{background:#fff;font-size:9.3pt;line-height:1.42;-webkit-print-color-adjust:exact}header,footer,#toast,#try,.cv .back{display:none!important}#post{padding:0}#post .cv h1{font-size:25pt}.cv .role{font-size:12.5pt;margin:0 0 5pt}.cv .top>p{max-width:none}.reachme{margin-top:3pt}.reachme a{min-height:0}.cv section{margin-top:11pt;display:grid;grid-template-columns:1fr}#post .cv h2{font-size:11.5pt;margin-bottom:2pt}.cv li{padding:3.5pt 0;break-inside:avoid;gap:0 14pt}.cv ul:not(.pts)>li{flex-direction:row}.cv .when{flex:0 0 92pt}.cv li h3{font-size:11pt}.cv .pts{margin:1.5pt 0}.cv .pts li{padding:0;border:0}.cv section{margin-top:6.5pt;break-inside:avoid}.cv section:has(.pts){break-inside:auto}.cv li h3,.cv li h3+.sub{display:inline}.cv li h3+.sub{margin-left:8pt}.cv .plain li{padding:1pt 0;border:0}.cv .plain h2{border-bottom:.6pt solid #999;padding-bottom:1.5pt}}
 [hidden]{display:none!important}
 .lists:has(section[hidden]){grid-template-columns:minmax(0,1fr)}
+/* 홈: 한 화면씩 넘기기 */
+html:has(body.home:not(.reading)){scroll-snap-type:y mandatory}
+.home .first,.home #desk,.home .lists,.home footer{scroll-snap-align:start;scroll-snap-stop:always}
+.home .first{scroll-margin-top:72px}
+.home:not(.reading) .lists{min-height:100vh;min-height:100svh;align-content:center;padding-block:96px}
+.home:not(.reading) footer{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding-top:96px}
+.home:not(.reading) footer h2{margin-top:auto}.home:not(.reading) footer .end{margin-top:auto}
+.dots{position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;color:var(--ink)}header.on~main .dots{color:#fff}
+.dots button{position:relative;width:32px;height:32px;display:grid;place-items:center}
+.dots button::before{content:"";width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor}
+.dots [aria-current]::before{background:currentColor;height:22px;border-radius:4px}
+.dots span{position:absolute;right:100%;white-space:nowrap;font-size:14px;font-weight:600;opacity:0;pointer-events:none}
+.dots button:hover span,.dots button:focus-visible span{opacity:1}.dots button:focus-visible{outline-offset:-2px}
+@media(max-width:760px){.dots{display:none}.home:not(.reading) .lists{gap:48px;padding-block:88px 40px}}
+@media print{.dots{display:none}}
+/* 전원 버튼 */
+.boot{position:absolute;inset:0;z-index:3;display:grid;place-content:center;justify-items:center;gap:18px;color:#fff;overflow:hidden}
+.boot::before,.boot::after{content:"";position:absolute;left:0;right:0;height:50.2%;background:#0A0C12;z-index:-1}
+.boot::before{top:0}.boot::after{bottom:0}
+.boot .power{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 2px #5A6378;transition:background-color .15s,color .15s,transform .12s,opacity .12s}
+.boot .power:hover{background:#fff;color:#0A0C12}.boot .power:active{transform:scale(.94)}
+.boot p{font-size:18px;font-weight:600;margin-top:4px}
+.boot .line{position:absolute;left:0;right:0;top:calc(50% - 1px);height:3px;background:#fff;transform:scaleX(0)}
+.starting .boot>:not(.line){opacity:0;transition:opacity .1s}
+.starting .line{animation:line .5s cubic-bezier(.3,.8,.3,1) forwards}
+.starting .boot::before{animation:lift .34s .26s cubic-bezier(.6,0,.3,1) forwards}.starting .boot::after{animation:sink .34s .26s cubic-bezier(.6,0,.3,1) forwards}
+@keyframes line{0%{transform:scaleX(0)}45%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+@keyframes lift{to{transform:translateY(-101%)}}@keyframes sink{to{transform:translateY(101%)}}
+.off .card{transform:translate(-50%,calc(var(--h) + var(--foot))) rotate(0deg) translateY(0px)}
+.deal .card{transition-delay:calc(var(--i)*55ms)}
+@media(max-width:760px){.card{transition:none}.off .card,.deal .card{transform:none}.off .card>*{opacity:0;transform:scale(.6)}.deal .card>*{transition:opacity .2s,transform .3s cubic-bezier(.2,.75,.25,1);transition-delay:calc(var(--i)*55ms)}}

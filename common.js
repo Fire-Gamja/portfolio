@@ -79,7 +79,7 @@
     if (y <= bar.offsetHeight) bar.classList.remove('away');
     else if (Math.abs(gap) >= 6) bar.classList.toggle('away', gap > 0);
     if (Math.abs(gap) >= 6 || y === 0) last = y;
-    const under = [...document.querySelectorAll('#desk.open,.row.open,footer')].find(e => { const r = e.getBoundingClientRect(); return r.height && r.top <= 36 && r.bottom > 36; });
+    const under = [...document.querySelectorAll('#desk.open,#desk.off,.row.open,footer')].find(e => { const r = e.getBoundingClientRect(); return r.height && r.top <= 36 && r.bottom > 36; });
     bar.classList.toggle('on', !!under);
     bar.classList.toggle('float', y > 0);
     bar.style.setProperty('--bar', !under ? '' : under.matches('footer') ? 'var(--blue)' : under.style.getPropertyValue('--c'));

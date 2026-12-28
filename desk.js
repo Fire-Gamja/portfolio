@@ -11,7 +11,8 @@
 
   desk.innerHTML = `<div class="say"><h2>프로젝트</h2><p><span class="pc">카드를</span><span class="mo">앱을</span> 누르면 설명이 나옵니다.</p><a class="text" href="projects.html">목록으로 보기</a></div>
     <div class="hand">${list.map((p, i) => `<button type="button" class="card" style="--i:${i};--c:${p.color}" aria-haspopup="dialog"><b>${esc(p.name)}</b><img src="${esc(p.image)}" alt="" draggable="false"><i><img src="${esc(p.icon)}" alt="" draggable="false"></i></button>`).join('')}</div>
-    <div class="win" role="dialog" aria-label="프로젝트"></div><canvas aria-hidden="true"></canvas>`;
+    <div class="win" role="dialog" aria-label="프로젝트"></div><canvas aria-hidden="true"></canvas>
+    <div class="boot"><button type="button" class="power" aria-label="프로젝트 켜기"><svg width="46" height="46" viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M23 6v16M13.4 12.2a15 15 0 1 0 19.2 0"/></svg></button><p>눌러서 프로젝트 켜기</p><a class="text" href="projects.html">목록으로 보기</a><div class="line"></div></div>`;
   const hand = desk.querySelector('.hand'), cards = [...hand.children], win = desk.querySelector('.win'), canvas = desk.querySelector('canvas');
   const pen = canvas.getContext('2d');
   let now = -1, busy = false;
@@ -157,4 +158,29 @@
   desk.addEventListener('click', e => { if (e.target === desk || e.target === hand) shut(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !document.querySelector('dialog[open]')) shut(); });
   new IntersectionObserver(([e]) => { if (!e.isIntersecting) shut(false, true); }).observe(desk);
+
+  // 전원: 처음에는 꺼져 있고, 한 번 켜면 이 방문 동안 켜져 있습니다.
+  const boot = desk.querySelector('.boot'), inside = [desk.querySelector('.say'), hand];
+  let lit = false;
+  try { lit = sessionStorage.desk === 'on'; } catch {}
+  if (lit) boot.remove();
+  else {
+    desk.classList.add('off');
+    desk.style.setProperty('--c', '#0A0C12');
+    inside.forEach(e => { e.inert = true; });
+    boot.querySelector('.power').addEventListener('click', () => {
+      if (desk.classList.contains('starting')) return;
+      try { sessionStorage.desk = 'on'; } catch {}
+      const quick = calm.matches;
+      desk.classList.add('starting');
+      setTimeout(() => { desk.classList.add('deal'); desk.classList.remove('off'); skip(); }, quick ? 0 : 420);
+      setTimeout(() => {
+        const mine = boot.contains(document.activeElement);
+        boot.remove(); inside.forEach(e => { e.inert = false; });
+        if (mine) cards[0].focus({ preventScroll: true, focusVisible: false });
+        desk.classList.remove('starting');
+      }, quick ? 0 : 640);
+      setTimeout(() => desk.classList.remove('deal'), quick ? 0 : 1250);
+    });
+  }
 }
