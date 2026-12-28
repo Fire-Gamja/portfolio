@@ -9,11 +9,24 @@
   const unit = v => Math.max(0, Math.min(1, v));
   const smooth = t => t * t * (3 - 2 * t);
 
-  desk.innerHTML = `<div class="say"><h2>프로젝트</h2><p><span class="pc">카드를</span><span class="mo">앱을</span> 누르면 설명이 나옵니다.</p><a class="text" href="projects.html">목록으로 보기</a></div>
-    <div class="hand">${list.map((p, i) => `<button type="button" class="card" style="--i:${i};--c:${p.color}" aria-haspopup="dialog"><b>${esc(p.name)}</b><img src="${esc(p.image)}" alt="" draggable="false"><i><img src="${esc(p.icon)}" alt="" draggable="false"></i></button>`).join('')}</div>
+  // 바탕화면의 바로가기. 컴퓨터에서는 오른쪽 아이콘, 휴대폰에서는 아래 독이 됩니다.
+  const draw = (color, inner) => `<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="${color}"/>${inner}</svg>`;
+  const links = [
+    ['projects.html', '전체 목록', draw('#FFC24B', '<path d="M13 21a4 4 0 0 1 4-4h9l5 5h16a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4Z" fill="#10131C"/><path d="M13 29h38" stroke="#FFC24B" stroke-width="2.5"/>')],
+    window.site.resume && ['#resume', '이력서', draw('#fff', '<path d="M19 13h18l9 9v29H19Z" fill="#1D3CFF"/><path d="M25 29h14M25 36h14M25 43h9" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>')],
+    window.site.email && ['mailto:' + window.site.email, '메일', draw('#1D3CFF', '<rect x="13" y="19" width="38" height="27" rx="4" fill="#fff"/><path d="m16 23 16 12 16-12" fill="none" stroke="#1D3CFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>')],
+    window.site.github && [window.site.github, 'GitHub', draw('#10131C', '<path d="m24 22-10 10 10 10M40 22l10 10-10 10M35 18l-6 28" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>')]
+  ].filter(Boolean);
+  // 휴대폰에서는 연도(when)별 묶음으로 보입니다. 새 연도의 프로젝트를 넣으면 묶음이 저절로 생깁니다.
+  const years = [...new Set(list.map(p => p.when))].sort();
+  const card = (p, i) => `<button type="button" class="card" style="--i:${i};--c:${p.color}" aria-haspopup="dialog"><b>${esc(p.name)}</b><img src="${esc(p.image)}" alt="" draggable="false"><i><img src="${esc(p.icon)}" alt="" draggable="false"></i></button>`;
+  desk.innerHTML = `<div class="menu"><b>${esc(window.site.name)}</b><time></time></div>
+    <nav class="links" aria-label="바로가기">${links.map(([url, name, icon]) => `<a href="${esc(url)}">${icon}<span>${name}</span></a>`).join('')}</nav>
+    <div class="say"><h2>프로젝트</h2><p><span class="pc">카드를</span><span class="mo">앱을</span> 누르면 설명이 나옵니다.</p></div>
+    <div class="hand">${years.map(y => `<div class="group" role="group" aria-label="${esc(y)}"><div class="tile">${list.map((p, i) => p.when === y ? card(p, i) : '').join('')}</div><b class="year">${esc(y)}</b></div>`).join('')}</div>
     <div class="win" role="dialog" aria-label="프로젝트"></div><canvas aria-hidden="true"></canvas>
     <div class="boot"><button type="button" class="power" aria-label="프로젝트 켜기"><svg width="46" height="46" viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M23 6v16M13.4 12.2a15 15 0 1 0 19.2 0"/></svg></button><p>눌러서 프로젝트 켜기</p><a class="text" href="projects.html">목록으로 보기</a><div class="line"></div></div>`;
-  const hand = desk.querySelector('.hand'), cards = [...hand.children], win = desk.querySelector('.win'), canvas = desk.querySelector('canvas');
+  const hand = desk.querySelector('.hand'), cards = [...hand.querySelectorAll('.card')].sort((a, b) => a.style.getPropertyValue('--i') - b.style.getPropertyValue('--i')), win = desk.querySelector('.win'), canvas = desk.querySelector('canvas');
   const pen = canvas.getContext('2d');
   let now = -1, busy = false;
 
@@ -117,7 +130,6 @@
     const p = list[i], from = spot(cards[i]);
     fill(p);
     if (Math.abs(desk.getBoundingClientRect().top) > 2) scrollTo({ top: desk.getBoundingClientRect().top + scrollY, behavior: calm.matches ? 'instant' : 'smooth' });
-    desk.style.setProperty('--c', p.color);
     if (!calm.matches) {
       const shot = await shoot();
       cards[i].classList.add('out');
@@ -155,18 +167,29 @@
 
   addEventListener('resize', size);
   cards.forEach((c, i) => c.addEventListener('click', () => show(i)));
-  desk.addEventListener('click', e => { if (e.target === desk || e.target === hand) shut(); });
+  desk.addEventListener('click', e => { if (!e.target.closest('.win,.card,a,button')) shut(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !document.querySelector('dialog[open]')) shut(); });
   new IntersectionObserver(([e]) => { if (!e.isIntersecting) shut(false, true); }).observe(desk);
 
+  // 컴퓨터에서는 카드를 목록 순서대로, 휴대폰에서는 연도 묶음 안에 둡니다. (키보드 이동 순서도 보이는 순서와 같아집니다)
+  const place = () => cards.forEach((c, i) => (small.matches ? hand.querySelectorAll('.tile')[years.indexOf(list[i].when)] : hand).append(c));
+  place(); small.addEventListener('change', place);
+
+  // 메뉴 막대의 시계
+  const clock = desk.querySelector('time');
+  const tick = () => {
+    const t = new Date(), day = new Intl.DateTimeFormat('ko-KR', { month: 'long', day: 'numeric', weekday: 'short' }).format(t);
+    clock.innerHTML = `<span class="pc">${day} </span>${new Intl.DateTimeFormat('ko-KR', { hour: 'numeric', minute: '2-digit' }).format(t)}`;
+  };
+  tick(); setInterval(tick, 10000);
+
   // 전원: 처음에는 꺼져 있고, 한 번 켜면 이 방문 동안 켜져 있습니다.
-  const boot = desk.querySelector('.boot'), inside = [desk.querySelector('.say'), hand];
+  const boot = desk.querySelector('.boot'), inside = [...desk.querySelectorAll('.menu,.links,.say'), hand];
   let lit = false;
   try { lit = sessionStorage.desk === 'on'; } catch {}
   if (lit) boot.remove();
   else {
     desk.classList.add('off');
-    desk.style.setProperty('--c', '#0A0C12');
     inside.forEach(e => { e.inert = true; });
     boot.querySelector('.power').addEventListener('click', () => {
       if (desk.classList.contains('starting')) return;

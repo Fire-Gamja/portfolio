@@ -40,8 +40,11 @@ pre{position:absolute;top:44px;right:var(--x);margin:0;font:14px/1.7 'IBM Plex M
 .acts{display:flex;flex-wrap:wrap;gap:12px}
 h2{font-size:clamp(34px,4.2vw,60px);line-height:1.2;letter-spacing:-.035em}
 /* 홈의 프로젝트 바탕 */
-#desk{--w:clamp(120px,11.6vw,172px);--h:calc(var(--w)*1.56);--r:calc(var(--w)*3.1);--turn:13deg;--foot:calc(var(--w)*.56);position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:var(--slot);transition:background-color .4s;isolation:isolate}
-#desk.open{background:var(--c)}
+#desk{--w:clamp(120px,11.6vw,172px);--h:calc(var(--w)*1.56);--r:calc(var(--w)*3.1);--turn:13deg;--foot:calc(var(--w)*.56);position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:#1A2FB0 url(images/wallpaper.svg) center/cover;color:#fff;isolation:isolate}
+.menu{position:absolute;inset:0 0 auto;height:36px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:rgba(8,13,44,.62);font-size:15px}
+.links{position:absolute;top:64px;right:56px;display:grid;gap:18px;justify-items:center}
+.links a{width:84px;display:grid;justify-items:center;gap:6px;text-decoration:none;font-size:14px;font-weight:600;line-height:1.3;border-radius:14px;padding:6px 0}.links svg{width:58px;height:58px;display:block;transition:transform .15s}.links a:active svg{transform:scale(.92)}
+@media(hover:hover){.links a:hover{background:rgba(255,255,255,.16)}}
 .say{padding:clamp(76px,13vh,132px) var(--x) 0;text-align:center;transition:opacity .2s}
 .say h2{font-size:clamp(52px,9.4vw,150px);line-height:1.1;letter-spacing:-.05em}
 .say p{font-size:clamp(18px,1.5vw,22px);margin:14px 0 6px}
@@ -51,8 +54,9 @@ h2{font-size:clamp(34px,4.2vw,60px);line-height:1.2;letter-spacing:-.035em}
   transform-origin:50% calc(100% + var(--r));transform:translate(-50%,0) rotate(calc((var(--i) - 2)*var(--turn))) translateY(var(--up,0px));transition:transform .42s cubic-bezier(.2,.75,.25,1)}
 .card b{flex:none;padding:9px 11px;font-size:15px;line-height:1.3;font-weight:600;letter-spacing:-.02em}
 .card img{flex:1;min-height:0;width:100%;object-fit:cover;object-position:top;display:block}
-.card i,.mo{display:none}
-.card:focus-visible{--up:-22px;outline:4px solid var(--ink);outline-offset:3px}.open .card:focus-visible{outline-color:#fff}
+.group,.tile{display:contents}.card{z-index:var(--i)}
+.card i,.year,.mo{display:none}
+.card:focus-visible{--up:-22px;outline:4px solid #fff;outline-offset:3px}.open .card:focus-visible{outline-color:#fff}
 @media(hover:hover){.card:hover{--up:-22px}}
 .open .card{transform:translate(calc(-50% + (var(--i) - 2)*(var(--w) + 14px)),calc(var(--h) + var(--foot) - 52px)) rotate(0deg) translateY(calc(var(--up,0px)*.45))}
 .open .card b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -119,11 +123,17 @@ h2{font-size:clamp(34px,4.2vw,60px);line-height:1.2;letter-spacing:-.035em}
 #try .shut:focus-visible{outline-color:#fff}
 @media(max-width:760px){
   #desk{display:flex;flex-direction:column;justify-content:center;gap:56px}
-  .say{padding-top:0;text-align:start}.pc{display:none}.mo{display:inline}
-  .hand,.open .hand{position:static;height:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 12px;padding:0 var(--x);pointer-events:auto}
-  .card,.open .card{position:static;width:auto;height:auto;transform:none;transition:none;overflow:visible;align-items:center;gap:10px;background:none;box-shadow:none;color:var(--ink);border-radius:18px}
-  .card>img{display:none}.card i{order:-1;display:block;width:78px;height:78px;border-radius:19px;overflow:hidden;transition:transform .15s}.card i img{width:100%;height:100%}.card:active i{transform:scale(.92)}
-  .card b,.open .card b{padding:0;font-size:14px;line-height:1.35;text-align:center;white-space:normal;max-width:7.5em}
+  #desk{justify-content:flex-start!important;gap:32px!important}
+  .menu{height:44px;padding:0 var(--x);background:none;font-weight:600}
+  .links{inset:auto 14px 18px;top:auto;right:14px;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:12px 6px 10px;border-radius:28px;background:rgba(255,255,255,.2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.34);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}.links a{width:auto;font-size:12px;padding:0}
+  .say{padding-top:96px;text-align:start}.pc{display:none}.mo{display:inline}
+  .hand,.open .hand{position:static;height:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;padding:0 var(--x);pointer-events:auto}
+  .card,.open .card{position:static;width:auto;height:auto;transform:none;transition:none;overflow:visible;align-items:center;gap:10px;background:none;box-shadow:none;color:#fff;border-radius:18px}
+  .group{display:flex;flex-direction:column;gap:8px}
+  .tile{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:14px 6px;padding:14px 8px;border-radius:28px;background:rgba(255,255,255,.2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.34);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+  .year{display:block;text-align:center;font-size:15px;font-weight:600}
+  .card>img{display:none}.card i{order:-1;display:block;width:58px;height:58px;border-radius:15px;overflow:hidden;transition:transform .15s}.card i img{width:100%;height:100%}.card:active i{transform:scale(.92)}
+  .card b,.open .card b{padding:0;font-size:12px;line-height:1.3;text-align:center;white-space:normal;max-width:none}
   .card.out{visibility:visible}
   .win{inset:0;width:auto;transform:none;border-radius:0}
   .win .top{height:72px;padding-inline:var(--x) 4px}
@@ -183,6 +193,7 @@ html:has(body.home:not(.reading)){scroll-snap-type:y mandatory}
 .dots button:hover span,.dots button:focus-visible span{opacity:1}.dots button:focus-visible{outline-offset:-2px}
 @media(max-width:760px){.dots{display:none}.home:not(.reading) .lists{gap:48px;padding-block:88px 40px}}
 @media print{.dots{display:none}}
+@media(min-width:761px) and (max-width:1520px){.open .links{visibility:hidden}}
 /* 전원 버튼 */
 .boot{position:absolute;inset:0;z-index:3;display:grid;place-content:center;justify-items:center;gap:18px;color:#fff;overflow:hidden}
 .boot::before,.boot::after{content:"";position:absolute;left:0;right:0;height:50.2%;background:#0A0C12;z-index:-1}

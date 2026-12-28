@@ -7,7 +7,7 @@ window.site = {
   email: 'dldlswns147@kakao.com',
   github: 'https://github.com/Fire-Gamja',
   linkedin: null,       // 주소가 생기면 'https://...'로 바꾸면 버튼이 나타납니다.
-  // 홈의 카드와 프로젝트 페이지에 이 순서대로 나옵니다.
+  // 홈의 카드와 프로젝트 페이지에 이 순서대로 나옵니다. 휴대폰 홈에서는 when(연도)별로 묶입니다.
   // demo는 demo 폴더 안의 체험판 이름, color는 카드와 배경의 색, note는 버튼 아래 작은 안내, icon은 휴대폰 홈의 앱 아이콘입니다.
   projects: [
     { id: 'media-on', icon: 'images/icons/media-on.webp', name: 'MEDIA ON', kind: '개인 프로젝트', when: '2026', demo: 'media-on', note: '체험판은 예시 데이터로 움직이며, 입력한 내용은 전송되지 않습니다.', color: '#182366',
