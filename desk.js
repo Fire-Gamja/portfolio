@@ -2,7 +2,7 @@
 // 누르면 설명이 지니처럼 빨려 나오고, 닫으면 다시 빨려 들어갑니다.
 {
   const desk = document.getElementById('desk');
-  const list = window.site.projects;
+  const list = [...window.site.projects].sort((a, b) => a.when.localeCompare(b.when));   // 연도 순서. 같은 연도는 content.js 순서
   const { esc, phone, frame, pic, ext, note, tryOut } = window.site.parts;
   const small = matchMedia('(max-width:760px)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
   const mix = (a, b, t) => a + (b - a) * t;
@@ -19,11 +19,11 @@
   ].filter(Boolean);
   // 휴대폰에서는 연도(when)별 묶음으로 보입니다. 새 연도의 프로젝트를 넣으면 묶음이 저절로 생깁니다.
   const years = [...new Set(list.map(p => p.when))].sort();
-  const card = (p, i) => `<button type="button" class="card" style="--i:${i};--c:${p.color}" aria-haspopup="dialog"><b>${esc(p.name)}</b><img src="${esc(p.image)}" alt="" draggable="false"><i><img src="${esc(p.icon)}" alt="" draggable="false"></i></button>`;
+  const card = (p, i) => `<button type="button" class="card" style="--i:${i};--g:${years.indexOf(p.when)};--c:${p.color}" aria-haspopup="dialog"><b>${esc(p.name)}</b><img src="${esc(p.image)}" alt="" draggable="false"><i><img src="${esc(p.icon)}" alt="" draggable="false"></i></button>`;
   desk.innerHTML = `<div class="menu"><b>${esc(window.site.name)}</b><time></time></div>
     <nav class="links" aria-label="바로가기">${links.map(([url, name, icon]) => `<a href="${esc(url)}">${icon}<span>${name}</span></a>`).join('')}</nav>
     <h2 class="unseen">프로젝트</h2>
-    <div class="hand" style="--n:${list.length}">${years.map(y => `<div class="group" role="group" aria-label="${esc(y)}"><div class="tile">${list.map((p, i) => p.when === y ? card(p, i) : '').join('')}</div><b class="year">${esc(y)}</b></div>`).join('')}</div>
+    <div class="hand" style="--n:${list.length};--y:${years.length}">${years.map(y => `<div class="group" role="group" aria-label="${esc(y)}"><div class="tile">${list.map((p, i) => p.when === y ? card(p, i) : '').join('')}</div><b class="year">${esc(y)}</b></div>`).join('')}${years.map((y, g) => `<b class="yr" aria-hidden="true" style="--i:${list.findIndex(p => p.when === y)};--g:${g}">${esc(y)}</b>`).join('')}</div>
     <div class="win" role="dialog" aria-label="프로젝트"></div><div class="emu" role="dialog" aria-label="앱"></div><canvas aria-hidden="true"></canvas>
     <div class="boot"><button type="button" class="power" aria-label="프로젝트 켜기"><svg width="46" height="46" viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M23 6v16M13.4 12.2a15 15 0 1 0 19.2 0"/></svg></button><p>눌러서 프로젝트 켜기</p><a class="text" href="projects.html">목록으로 보기</a><div class="line"></div></div>`;
   const hand = desk.querySelector('.hand'), cards = [...hand.querySelectorAll('.card')].sort((a, b) => a.style.getPropertyValue('--i') - b.style.getPropertyValue('--i')), win = desk.querySelector('.win'), emu = desk.querySelector('.emu'), canvas = desk.querySelector('canvas');
