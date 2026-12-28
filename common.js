@@ -84,7 +84,7 @@
     const light = under?.id === 'desk' && !under.classList.contains('off');
     bar.classList.toggle('on', !!under && !light);
     bar.classList.toggle('float', y > 0);
-    bar.style.setProperty('--bar', !under ? '' : under.matches('footer') ? 'var(--blue)' : under.id === 'desk' ? (light ? '#E3EBFF' : '#0A0C12') : under.style.getPropertyValue('--c'));
+    bar.style.setProperty('--bar', !under ? '' : under.matches('footer') ? 'var(--blue)' : under.id === 'desk' ? (light ? '#F1F5FD' : '#0A0C12') : under.style.getPropertyValue('--c'));
   };
   const ask = () => { wait ??= requestAnimationFrame(paint); };
   addEventListener('scroll', ask, { passive: true });

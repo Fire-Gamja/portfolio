@@ -40,12 +40,13 @@ pre{position:absolute;top:44px;right:var(--x);margin:0;font:14px/1.7 'IBM Plex M
 .acts{display:flex;flex-wrap:wrap;gap:12px}
 h2{font-size:clamp(34px,4.2vw,60px);line-height:1.2;letter-spacing:-.035em}
 /* 홈의 프로젝트 바탕 */
-#desk{--w:clamp(120px,11.6vw,176px);--h:calc(var(--w)*1.56);--peek:56px;position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;overflow:clip;background:#DDE7FF url(images/wallpaper.svg) center/cover;color:var(--ink);isolation:isolate}
+#desk{--w:clamp(120px,11.6vw,176px);--h:calc(var(--w)*1.56);--peek:56px;position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;overflow:clip;background:#F1F5FD url(images/wallpaper.svg?v=2) center/cover;color:var(--ink);isolation:isolate}
 .menu{position:absolute;inset:0 0 auto;height:36px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:rgba(255,255,255,.6);font-size:15px}
 .links{position:absolute;top:64px;right:56px;display:grid;gap:18px;justify-items:center}
 .links a{width:84px;display:grid;justify-items:center;gap:6px;text-decoration:none;font-size:14px;font-weight:600;line-height:1.3;border-radius:14px;padding:6px 0}.links svg{width:58px;height:58px;display:block;transition:transform .15s}.links a:active svg{transform:scale(.92)}
 @media(hover:hover){.links a:hover{background:rgba(255,255,255,.5)}}
 .links a+a{display:none}
+@media(min-width:761px){.links span{color:#fff;background:#3A4358;padding:2px 10px;border-radius:8px}}
 .unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .hand{position:absolute;inset:auto 0 0;height:var(--peek);z-index:0;pointer-events:none}
 .card{position:absolute;left:50%;top:0;width:var(--w);height:var(--h);display:flex;flex-direction:column;overflow:hidden;border-radius:12px 12px 0 0;background:var(--c);color:#fff;text-align:start;pointer-events:auto;box-shadow:0 0 0 2px #fff,0 4px 18px rgba(29,60,255,.16);
@@ -58,7 +59,7 @@ h2{font-size:clamp(34px,4.2vw,60px);line-height:1.2;letter-spacing:-.035em}
 @media(hover:hover){.card:hover{--up:-10px}}
 .card.out{visibility:hidden}
 #desk canvas{z-index:3;position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;display:none}
-.win{position:absolute;top:60px;bottom:76px;left:50%;width:clamp(560px,100% - 420px,860px);transform:translate(calc(-50% + var(--dx,0px)),var(--dy,0px));transition:transform .36s cubic-bezier(.2,.75,.25,1);display:flex;flex-direction:column;background:#fff;color:var(--ink);border-radius:16px;overflow:hidden;visibility:hidden;z-index:1;box-shadow:0 0 0 1px rgba(16,19,28,.08),0 18px 50px rgba(20,34,110,.2)}
+.win{position:absolute;top:60px;bottom:76px;left:50%;width:clamp(560px,100% - 440px,1360px);transform:translate(calc(-50% + var(--dx,0px)),var(--dy,0px));transition:transform .36s cubic-bezier(.2,.75,.25,1);display:flex;flex-direction:column;background:#fff;color:var(--ink);border-radius:16px;overflow:hidden;visibility:hidden;z-index:1;box-shadow:0 0 0 1px rgba(16,19,28,.08),0 18px 50px rgba(20,34,110,.2)}
 .win .top,.emu .top{touch-action:none;cursor:grab}.drag,.drag .top{transition:none!important;cursor:grabbing!important}
 .drag .screen{pointer-events:none}
 .emu{position:absolute;top:60px;width:calc(406px*var(--s));display:none;transform:translate(var(--dx,0px),var(--dy,0px));z-index:2}
@@ -126,12 +127,12 @@ h2{font-size:clamp(34px,4.2vw,60px);line-height:1.2;letter-spacing:-.035em}
 @media(max-width:760px){
   #desk{padding-top:80px}
   .menu{height:44px;padding:0 var(--x);background:none;font-weight:600}
-  .links{inset:auto 14px 18px;top:auto;right:14px;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:12px 6px 10px;border-radius:28px;background:rgba(255,255,255,.45);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}.links a,.links a+a{display:grid;width:auto;font-size:12px;padding:0}
+  .links{inset:auto 14px 18px;top:auto;right:14px;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:12px 6px 10px;border-radius:28px;background:rgba(255,255,255,.72);box-shadow:0 0 0 1px rgba(60,84,160,.12);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}.links a,.links a+a{display:grid;width:auto;font-size:12px;padding:0}
   .pc{display:none}.mo{display:inline}
   .hand{position:static;height:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;padding:0 var(--x);pointer-events:auto}
   .card{position:static;width:auto;height:auto;transform:none;transition:none;overflow:visible;align-items:center;gap:10px;background:none;box-shadow:none;color:var(--ink);border-radius:18px}
   .group{display:flex;flex-direction:column;gap:8px}
-  .tile{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:14px 6px;padding:14px 8px;border-radius:28px;background:rgba(255,255,255,.45);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+  .tile{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:14px 6px;padding:14px 8px;border-radius:28px;background:rgba(255,255,255,.72);box-shadow:0 0 0 1px rgba(60,84,160,.12);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
   .year{display:block;text-align:center;font-size:15px;font-weight:600}
   .card>img{display:none}.card i{order:-1;display:block;width:58px;height:58px;border-radius:15px;overflow:hidden;transition:transform .15s}.card i img{width:100%;height:100%}.card:active i{transform:scale(.92)}
   .card b{padding:0;font-size:12px;line-height:1.3;text-align:center;white-space:normal;overflow:visible;max-width:none}
@@ -195,7 +196,7 @@ html:has(body.home:not(.reading)){scroll-snap-type:y mandatory}
 @media(max-width:760px){.dots{display:none}.home:not(.reading) .lists{gap:48px;padding-block:88px 40px}}
 @media print{.dots{display:none}}
 @media(min-width:761px) and (max-width:1200px){.open .links{visibility:hidden}}
-@media(min-width:761px) and (max-width:1620px){.app .links{visibility:hidden}}
+@media(min-width:761px) and (max-width:2160px){.app .links{visibility:hidden}}
 /* 홈: 이력, 활동, 수상, 자격 */
 .home .lists section+section{margin-top:clamp(28px,5.6vh,56px)}
 .home .lists h2{font-size:clamp(26px,2.2vw,36px)}.home .lists ul{margin-top:clamp(10px,1.8vh,18px)}

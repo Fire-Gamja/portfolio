@@ -36,7 +36,8 @@
 
   const fill = p => {
     win.setAttribute('aria-label', p.name);
-    move(win, 0, 0);
+    // 지난번에 옮겨진 자리에서 미끄러지지 않고 곧바로 가운데에서 시작합니다.
+    win.style.transition = 'none'; move(win, 0, 0); win.offsetWidth; win.style.transition = '';
     win.innerHTML = `<div class="top"><b>${esc(p.name)}</b><button type="button" class="shut">닫기</button></div>
       <div class="body"><div class="info"><div class="words"><p class="kind">${esc(p.kind)}, ${esc(p.when)}</p><h3>${esc(p.name)}</h3><p class="sum">${esc(p.summary)}</p></div>
         <div class="shot" style="background:${p.color}">${p.demo ? phone(p, pic(p)) : `<img class="web" src="${esc(p.image)}" alt="${esc(p.alt)}">`}</div>
